@@ -135,17 +135,20 @@ def country(value: str | None) -> tuple[str, bool]:
 	return "United States", False
 
 
-_EMAIL = re.compile(r"^[^@\s,;]+@[^@\s,;]+\.[A-Za-z]{2,}$")
+_EMAIL = re.compile(r"^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$")
+_PHONE = re.compile(r"^\+?[\d\s().\-/]+$")
+_EXTENSION = re.compile(r"\s*(x|ext\.?|extension)\s*\d+\s*$", re.I)
 
 
 def email(value: str | None) -> str | None:
-	v = text(value).strip(".;,")
-	return v.lower() if _EMAIL.match(v) else None
+	v = text(value).strip(".;,()<> ")
+	return v.lower() if _EMAIL.match(v) and ".." not in v else None
 
 
 def phone(value: str | None) -> str | None:
-	v = text(value)
-	return v if sum(ch.isdigit() for ch in v) >= 7 else None
+	"""A phone number ERPNext accepts; an extension ('x20') is dropped, anything else -> None."""
+	v = _EXTENSION.sub("", text(value))
+	return v if _PHONE.match(v) and sum(ch.isdigit() for ch in v) >= 7 else None
 
 
 _NAME_BAD = re.compile(r"[\x00-\x1f<>]")

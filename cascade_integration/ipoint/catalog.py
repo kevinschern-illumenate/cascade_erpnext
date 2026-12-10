@@ -400,7 +400,14 @@ def plan_catalog(src: Source, taken_names: set[str] | None = None) -> CatalogPla
 				f"Unit_Price '{text(item.get('Unit_Price'))}' left out",
 			)
 		if (cost or 0) < 0 or (sell or 0) < 0:
-			ex.add(STAGE, "note", "negative price or cost", serial, nm, f"price {sell}, cost {cost} (a discount line?)")
+			ex.add(
+				STAGE,
+				"note",
+				"negative price or cost",
+				serial,
+				nm,
+				f"price {sell}, cost {cost} (a discount line?)",
+			)
 		prices = {}
 		if sell is not None:
 			prices[SELLING] = sell

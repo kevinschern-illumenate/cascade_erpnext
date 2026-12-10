@@ -29,7 +29,9 @@ Numbers below are from the December 10, 2026 extract (dry run on a fresh v16 sit
    labor phases map to Cascade phases, edit `mapping_categories.csv` / `mapping_phases.csv` from
    the report, put them in the extract folder, make the zip again and re-run.
 
-Run time on a 4-core test machine: catalog about 6 minutes, history about N minutes.
+Run time on a 4-core test machine: catalog 8 minutes the first time (about 8 minutes again when
+it updates everything), customers, projects and invoice history together under 3 minutes.
+The local test import of everything finished with no failed records.
 
 ## Catalog
 
@@ -98,7 +100,7 @@ of LV Trim). The Cascade package engine already works the same way, so the mappi
 | Contact details and M_Attributes | | **Contact** (4,218) | Emails are checked; 9 values that are not one address ("jeff jtoll@ncelec.com") are listed. |
 | M_Projects | 4,217 | **Project** named "&lt;number&gt; &lt;name&gt;" | Archived -> Completed, Declined -> Cancelled, else Open. Description, notes, iPoint phase and supervisor go in Notes. 137 have no customer. |
 | Jobs with invoices but no iPoint project | 140 | **Project** "Job: &lt;job name&gt;" | So their invoices link to a project. |
-| M_Invoice + lines + applied payments | 11,080 / 42,883 lines / 11,137 payments | **CI Legacy Invoice** (read only) | See below. 12,144 completely blank lines are left out. |
+| M_Invoice + lines + applied payments | 11,080 / 42,878 lines / 11,137 payments | **CI Legacy Invoice** (read only) | See below. 12,144 completely blank lines are left out. |
 | M_SD_Details (proposals) | 4,359 | not imported yet | Only the headers were exported; the 1.39 million proposal lines are still in the SQLite copy (open question 9). |
 
 ### Why invoices are a read-only copy
@@ -107,7 +109,8 @@ Posting 11,080 historical invoices as real Sales Invoices would put $77 million 
 receipts into the new ledger, which then has to be reversed against QuickBooks opening balances.
 Instead each one is a **CI Legacy Invoice** with its lines and payments, linked to the customer,
 project and items, so the history is searchable and reportable without touching the accounts.
-Invoice numbers keep iPoint's number (`iP-1234`); the 147 reused numbers get `(2)` added, and
+85 invoices have no customer that can be found and 2,755 link to no project (their job has
+several projects, or none and no invoices of its own). Invoice numbers keep iPoint's number (`iP-1234`); the 147 reused numbers get `(2)` added, and
 recurring templates end in `-T`.
 
 **Open receivables are not in the ledger yet.** That is a separate step after the QuickBooks
@@ -123,7 +126,8 @@ The extract README counted 608 invoices with $3.09M due. Splitting that by docum
 | Estimate | 146 | $1,639,665 |
 | Recurring template | 126 | $71,912 |
 
-So the real open AR in iPoint is about **$1.37M on 336 invoices**; the rest are estimates and
+So the real open AR in iPoint is about **$1.37M on 336 invoices** (a further $10K of
+negative balances sits on other invoices, and 11 credit memos hold -$34.7K); the rest are estimates and
 recurring templates that carry a "due" figure but were never billed. `open_ar.csv` lists the
 336 invoices with customer, QuickBooks name, job, dates and amounts for the comparison.
 118 payments ($672,350) are not fully applied to invoices (customer credits and deposits);

@@ -25,6 +25,10 @@ class TestClean(unittest.TestCase):
 		self.assertEqual(clean.state("W"), "WA")
 		self.assertEqual(clean.country("bry"), ("United States", False))
 		self.assertIsNone(clean.email("jeff jtoll@ncelec.com"))
+		self.assertIsNone(clean.email("debbieh@yiscapital..com"))
+		self.assertEqual(clean.email("(msabtahi@gmail.com"), "msabtahi@gmail.com")
+		self.assertEqual(clean.phone("(861) 311-3133 x20"), "(861) 311-3133")
+		self.assertIsNone(clean.phone("https://app.example.com/b/form?EQBCT=7ea3012e0c8d413e"))
 
 	def test_unique_names_ignore_case(self):
 		names = clean.UniqueNames()
