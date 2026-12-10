@@ -44,6 +44,12 @@ def after_migrate():
 
 
 def seed_masters():
+	# One Activity Type per phase, so time logged on a task is costed by phase.
+	for name, _item, _licensed in PHASES:
+		if not frappe.db.exists("Activity Type", name):
+			frappe.get_doc({"doctype": "Activity Type", "activity_type": name}).insert(
+				ignore_permissions=True
+			)
 	for i, (name, abbr) in enumerate(SYSTEMS, 1):
 		if not frappe.db.exists("CI System", name):
 			frappe.get_doc(

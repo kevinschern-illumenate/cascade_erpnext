@@ -76,6 +76,22 @@ and unit tested without a site (`python -m unittest discover -s tests/unit`).
 5. Open the quotation: **Cascade > Totals by Room / System / Phase**, **Add Package**, **Copy Room**,
    then **Print > Cascade Proposal by Room**.
 
+## Full demo: five jobs at every stage
+
+`bench --site <site> execute cascade_integration.demo.scenarios.run` loads the catalog (57 items,
+20 packages) and five jobs, about three minutes on a fresh site:
+
+| Job | Stage |
+| --- | --- |
+| Alvarez Residence (Demo) | Draft quote, 18 packages in 8 rooms, Good / Better / Best |
+| Kim Residence (Demo) | Won 2 days ago, 52 open tasks on the board, a change order sent to the client |
+| Henderson Residence (Demo) | Mid-job: pre-wire logged, 3 approved change orders, pay application 1 billed, 2 in draft |
+| Lakeview Dental (Demo) | Commercial: 2 change orders, 2 pay applications (first paid), time and deliveries |
+| Nguyen Residence (Demo) | Closed: all tasks done and logged, delivered, 3 pay applications, retainage released, paid |
+
+Demo technicians (Employees) log time on past dates, so job costs are real. The job definitions are
+in `demo/sample_data/demo_jobs.json`.
+
 ## Demo script (about 15 minutes)
 
 1. **Item** `DEMO-SPK-IC65`: the Integrator tab, default labor by phase, source system.

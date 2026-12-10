@@ -809,5 +809,367 @@
   "sell_rate": 0.95,
   "cost_rate": 0.42,
   "default_labor": []
+ },
+ {
+  "item_code": "DEMO-SPK-OUT",
+  "item_name": "Outdoor Rock Speaker (pair)",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-SPK-OUT",
+  "system": "Audio",
+  "uom": "Pair",
+  "is_stock_item": 1,
+  "sell_rate": 780,
+  "cost_rate": 390,
+  "default_labor": [
+   {
+    "task": "Set and aim outdoor speakers",
+    "phase": "Install",
+    "hours": 0.75,
+    "skill": "Technician",
+    "notes": null
+   }
+  ],
+  "watts": 0
+ },
+ {
+  "item_code": "DEMO-WIRE-OUT",
+  "item_name": "Direct-Burial Speaker Wire 14/2",
+  "item_group": "Cascade Wire and Parts",
+  "brand": "Sample Brand",
+  "model_number": "SB-WIRE-OUT",
+  "system": "Infrastructure",
+  "uom": "Foot",
+  "is_stock_item": 1,
+  "sell_rate": 0.9,
+  "cost_rate": 0.45,
+  "default_labor": []
+ },
+ {
+  "item_code": "DEMO-SHADE-RLR",
+  "item_name": "Motorized Roller Shade",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-SHADE-RLR",
+  "system": "Shades",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 1150,
+  "cost_rate": 575,
+  "default_labor": [
+   {
+    "task": "Hang shade and set limits",
+    "phase": "Install",
+    "hours": 1.0,
+    "skill": "Technician",
+    "notes": null
+   }
+  ]
+ },
+ {
+  "item_code": "DEMO-SHADE-PS",
+  "item_name": "Shade Power Panel",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-SHADE-PS",
+  "system": "Shades",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 420,
+  "cost_rate": 210,
+  "default_labor": [
+   {
+    "task": "Mount and land shade power panel",
+    "phase": "Install",
+    "hours": 0.5,
+    "skill": "Technician",
+    "notes": null
+   }
+  ],
+  "watts": 150
+ },
+ {
+  "item_code": "DEMO-WIRE-SHADE",
+  "item_name": "Shade Cable 18/4",
+  "item_group": "Cascade Wire and Parts",
+  "brand": "Sample Brand",
+  "model_number": "SB-WIRE-SHADE",
+  "system": "Infrastructure",
+  "uom": "Foot",
+  "is_stock_item": 1,
+  "sell_rate": 0.35,
+  "cost_rate": 0.15,
+  "default_labor": []
+ },
+ {
+  "item_code": "DEMO-ALM-PNL",
+  "item_name": "Security Panel with LTE Communicator",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-ALM-PNL",
+  "system": "Security",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 890,
+  "cost_rate": 445,
+  "default_labor": [
+   {
+    "task": "Mount panel, battery and communicator",
+    "phase": "Install",
+    "hours": 2.0,
+    "skill": "Technician",
+    "notes": null
+   },
+   {
+    "task": "Program zones and monitoring account",
+    "phase": "Programming",
+    "hours": 1.5,
+    "skill": "Programmer",
+    "notes": null
+   }
+  ]
+ },
+ {
+  "item_code": "DEMO-ALM-KP",
+  "item_name": "Security Keypad",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-ALM-KP",
+  "system": "Security",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 210,
+  "cost_rate": 105,
+  "default_labor": [
+   {
+    "task": "Mount and address keypad",
+    "phase": "Trim",
+    "hours": 0.5,
+    "skill": "Technician",
+    "notes": null
+   }
+  ]
+ },
+ {
+  "item_code": "DEMO-ALM-DC",
+  "item_name": "Recessed Door Contact",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-ALM-DC",
+  "system": "Security",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 45,
+  "cost_rate": 18,
+  "default_labor": [
+   {
+    "task": "Drill and set door contact",
+    "phase": "Pre-wire",
+    "hours": 0.25,
+    "skill": "Technician",
+    "notes": null
+   }
+  ]
+ },
+ {
+  "item_code": "DEMO-ALM-PIR",
+  "item_name": "Motion Detector",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-ALM-PIR",
+  "system": "Security",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 85,
+  "cost_rate": 38,
+  "default_labor": [
+   {
+    "task": "Mount and walk-test motion detector",
+    "phase": "Trim",
+    "hours": 0.3,
+    "skill": "Technician",
+    "notes": null
+   }
+  ]
+ },
+ {
+  "item_code": "DEMO-WIRE-22-4",
+  "item_name": "Alarm Cable 22/4",
+  "item_group": "Cascade Wire and Parts",
+  "brand": "Sample Brand",
+  "model_number": "SB-WIRE-22-4",
+  "system": "Infrastructure",
+  "uom": "Foot",
+  "is_stock_item": 1,
+  "sell_rate": 0.22,
+  "cost_rate": 0.09,
+  "default_labor": []
+ },
+ {
+  "item_code": "DEMO-TOUCH",
+  "item_name": "Handheld Touchscreen Remote",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-TOUCH",
+  "system": "Control",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 650,
+  "cost_rate": 325,
+  "default_labor": [
+   {
+    "task": "Pair remote and load interface",
+    "phase": "Programming",
+    "hours": 1.0,
+    "skill": "Programmer",
+    "notes": null
+   }
+  ]
+ },
+ {
+  "item_code": "DEMO-DOORBELL",
+  "item_name": "Video Doorbell",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-DOORBELL",
+  "system": "Surveillance",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 380,
+  "cost_rate": 190,
+  "default_labor": [
+   {
+    "task": "Mount doorbell and add to app",
+    "phase": "Trim",
+    "hours": 0.75,
+    "skill": "Technician",
+    "notes": null
+   }
+  ],
+  "poe_watts": 6
+ },
+ {
+  "item_code": "DEMO-DISP-75",
+  "item_name": "75 in Commercial Display",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-DISP-75",
+  "system": "Video",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 2400,
+  "cost_rate": 1700,
+  "default_labor": [
+   {
+    "task": "Hang and level display",
+    "phase": "Install",
+    "hours": 1.5,
+    "skill": "Lead Technician",
+    "notes": null
+   }
+  ],
+  "watts": 280,
+  "weight_lbs": 78
+ },
+ {
+  "item_code": "DEMO-VBAR",
+  "item_name": "Video Conferencing Bar",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-VBAR",
+  "system": "Video",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 1900,
+  "cost_rate": 1250,
+  "default_labor": [
+   {
+    "task": "Mount video bar",
+    "phase": "Install",
+    "hours": 1.0,
+    "skill": "Technician",
+    "notes": null
+   },
+   {
+    "task": "Set up conferencing account and camera framing",
+    "phase": "Programming",
+    "hours": 1.5,
+    "skill": "Programmer",
+    "notes": null
+   }
+  ],
+  "poe_watts": 25
+ },
+ {
+  "item_code": "DEMO-MNT-WALL",
+  "item_name": "Display Wall Mount",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-MNT-WALL",
+  "system": "Video",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 180,
+  "cost_rate": 80,
+  "default_labor": [
+   {
+    "task": "Install wall mount",
+    "phase": "Install",
+    "hours": 0.5,
+    "skill": "Technician",
+    "notes": null
+   }
+  ]
+ },
+ {
+  "item_code": "DEMO-SPK-COM",
+  "item_name": "6.5 in 70V Ceiling Speaker (each)",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-SPK-COM",
+  "system": "Audio",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 160,
+  "cost_rate": 75,
+  "default_labor": [
+   {
+    "task": "Install ceiling speaker and set tap",
+    "phase": "Trim",
+    "hours": 0.4,
+    "skill": "Technician",
+    "notes": null
+   }
+  ]
+ },
+ {
+  "item_code": "DEMO-AMP-70V",
+  "item_name": "70V Mixer Amplifier",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-AMP-70V",
+  "system": "Audio",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 950,
+  "cost_rate": 520,
+  "default_labor": [
+   {
+    "task": "Rack amplifier and land zones",
+    "phase": "Install",
+    "hours": 1.0,
+    "skill": "Technician",
+    "notes": null
+   },
+   {
+    "task": "Set zone levels and paging priority",
+    "phase": "Programming",
+    "hours": 0.5,
+    "skill": "Programmer",
+    "notes": null
+   }
+  ],
+  "rack_units": 2,
+  "watts": 320
  }
 ]

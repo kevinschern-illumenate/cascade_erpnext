@@ -31,7 +31,7 @@ window.cascade_job_financials = function (project) {
 			row(__("Cost to date"), money(f.cost_to_date), true),
 			row(__("Labor (timesheets)"), money(f.labor_cost)),
 			row(__("Purchases"), money(f.purchase_cost)),
-			row(__("Materials issued"), money(f.material_cost)),
+			row(__("Equipment delivered and materials issued"), money(f.material_cost)),
 		]);
 		html += table(__("Progress"), [
 			row(__("Percent complete (task hours)"), `${f.percent_complete}%`),

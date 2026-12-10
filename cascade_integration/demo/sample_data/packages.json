@@ -641,5 +641,430 @@
   ],
   "source_system": "Sample",
   "source_id": null
+ },
+ {
+  "package_name": "Outdoor Speaker Pair",
+  "system": "Audio",
+  "tier": null,
+  "tier_group": null,
+  "proposal_description": "<p>A pair of weatherproof rock speakers on direct-burial wire, driven from the rack amplifier.</p>",
+  "components": [
+   {
+    "component_type": "Item",
+    "item": "DEMO-SPK-OUT",
+    "package": null,
+    "qty": 1,
+    "qty_rule": "Per Package",
+    "phase": "Install",
+    "labor_hours": 0,
+    "use_item_labor": 1
+   },
+   {
+    "component_type": "Item",
+    "item": "DEMO-WIRE-OUT",
+    "package": null,
+    "qty": 120,
+    "qty_rule": "Per Foot",
+    "phase": "Pre-wire",
+    "labor_hours": 0.75,
+    "use_item_labor": 1,
+    "task": "Trench and pull direct-burial wire",
+    "skill": "Technician",
+    "task_notes": "Call for utility locates 3 days before trenching."
+   },
+   {
+    "component_type": "Item",
+    "item": "DEMO-AMP-CH",
+    "package": null,
+    "qty": 2,
+    "qty_rule": "Per Package",
+    "phase": "Install",
+    "labor_hours": 0,
+    "use_item_labor": 1
+   }
+  ],
+  "labor": [],
+  "source_system": "Sample",
+  "source_id": null
+ },
+ {
+  "package_name": "Motorized Shade",
+  "system": "Shades",
+  "tier": null,
+  "tier_group": null,
+  "proposal_description": "<p>A quiet motorized roller shade, wired to the shade power panel and controlled from keypads and the app.</p>",
+  "components": [
+   {
+    "component_type": "Item",
+    "item": "DEMO-SHADE-RLR",
+    "package": null,
+    "qty": 1,
+    "qty_rule": "Per Package",
+    "phase": "Install",
+    "labor_hours": 0,
+    "use_item_labor": 1
+   },
+   {
+    "component_type": "Item",
+    "item": "DEMO-WIRE-SHADE",
+    "package": null,
+    "qty": 60,
+    "qty_rule": "Per Foot",
+    "phase": "Pre-wire",
+    "labor_hours": 0.3,
+    "use_item_labor": 1,
+    "task": "Pull shade cable",
+    "skill": "Technician",
+    "task_notes": "Confirm the window measurements and pocket depth before pre-wire."
+   }
+  ],
+  "labor": [
+   {
+    "phase": "Programming",
+    "hours": 0.25,
+    "basis": "Per Package",
+    "description": "Add shade to control system",
+    "skill": "Programmer"
+   }
+  ],
+  "source_system": "Sample",
+  "source_id": null
+ },
+ {
+  "package_name": "Security Door Contact",
+  "system": "Security",
+  "tier": null,
+  "tier_group": null,
+  "proposal_description": "<p>A hidden contact in the door frame, wired to the security panel.</p>",
+  "components": [
+   {
+    "component_type": "Item",
+    "item": "DEMO-ALM-DC",
+    "package": null,
+    "qty": 1,
+    "qty_rule": "Per Package",
+    "phase": "Pre-wire",
+    "labor_hours": 0,
+    "use_item_labor": 1
+   },
+   {
+    "component_type": "Item",
+    "item": "DEMO-WIRE-22-4",
+    "package": null,
+    "qty": 40,
+    "qty_rule": "Per Foot",
+    "phase": "Pre-wire",
+    "labor_hours": 0.2,
+    "use_item_labor": 1,
+    "task": "Pull alarm cable",
+    "skill": "Technician"
+   }
+  ],
+  "labor": [],
+  "source_system": "Sample",
+  "source_id": null
+ },
+ {
+  "package_name": "Motion Detector",
+  "system": "Security",
+  "tier": null,
+  "tier_group": null,
+  "proposal_description": "<p>A pet-immune motion detector wired to the security panel.</p>",
+  "components": [
+   {
+    "component_type": "Item",
+    "item": "DEMO-ALM-PIR",
+    "package": null,
+    "qty": 1,
+    "qty_rule": "Per Package",
+    "phase": "Trim",
+    "labor_hours": 0,
+    "use_item_labor": 1
+   },
+   {
+    "component_type": "Item",
+    "item": "DEMO-WIRE-22-4",
+    "package": null,
+    "qty": 40,
+    "qty_rule": "Per Foot",
+    "phase": "Pre-wire",
+    "labor_hours": 0.2,
+    "use_item_labor": 1,
+    "task": "Pull alarm cable",
+    "skill": "Technician"
+   }
+  ],
+  "labor": [],
+  "source_system": "Sample",
+  "source_id": null
+ },
+ {
+  "package_name": "Security Head-end",
+  "system": "Security",
+  "tier": null,
+  "tier_group": null,
+  "proposal_description": "<p>Monitored security panel with cellular communicator and two keypads.</p>",
+  "components": [
+   {
+    "component_type": "Item",
+    "item": "DEMO-ALM-PNL",
+    "package": null,
+    "qty": 1,
+    "qty_rule": "Per Package",
+    "phase": "Install",
+    "labor_hours": 0,
+    "use_item_labor": 1
+   },
+   {
+    "component_type": "Item",
+    "item": "DEMO-ALM-KP",
+    "package": null,
+    "qty": 2,
+    "qty_rule": "Fixed",
+    "phase": "Trim",
+    "labor_hours": 0,
+    "use_item_labor": 1
+   }
+  ],
+  "labor": [
+   {
+    "phase": "Commissioning",
+    "hours": 1,
+    "basis": "Fixed",
+    "description": "Test every zone with the monitoring station",
+    "skill": "Lead Technician",
+    "notes": "Get the monitoring account number from the office before going on site."
+   }
+  ],
+  "source_system": "Sample",
+  "source_id": null
+ },
+ {
+  "package_name": "Control System Head-end",
+  "system": "Control",
+  "tier": null,
+  "tier_group": null,
+  "proposal_description": "<p>Whole-home control processor with a handheld touchscreen remote, programmed for every room.</p>",
+  "components": [
+   {
+    "component_type": "Item",
+    "item": "DEMO-PROC",
+    "package": null,
+    "qty": 1,
+    "qty_rule": "Per Package",
+    "phase": "Install",
+    "labor_hours": 0,
+    "use_item_labor": 1
+   },
+   {
+    "component_type": "Item",
+    "item": "DEMO-TOUCH",
+    "package": null,
+    "qty": 1,
+    "qty_rule": "Per Package",
+    "phase": "Programming",
+    "labor_hours": 0,
+    "use_item_labor": 1
+   }
+  ],
+  "labor": [
+   {
+    "phase": "Commissioning",
+    "hours": 1.5,
+    "basis": "Fixed",
+    "description": "Client walkthrough and training",
+    "skill": "Programmer",
+    "notes": "Leave the quick-start card and add the client to the app."
+   },
+   {
+    "phase": "Project Management",
+    "hours": 1,
+    "basis": "Fixed",
+    "description": "System design and coordination",
+    "skill": "Project Manager"
+   }
+  ],
+  "source_system": "Sample",
+  "source_id": null
+ },
+ {
+  "package_name": "Video Doorbell",
+  "system": "Surveillance",
+  "tier": null,
+  "tier_group": null,
+  "proposal_description": "<p>PoE video doorbell with chime and phone notifications.</p>",
+  "components": [
+   {
+    "component_type": "Item",
+    "item": "DEMO-DOORBELL",
+    "package": null,
+    "qty": 1,
+    "qty_rule": "Per Package",
+    "phase": "Trim",
+    "labor_hours": 0,
+    "use_item_labor": 1
+   },
+   {
+    "component_type": "Item",
+    "item": "DEMO-CAT6",
+    "package": null,
+    "qty": 60,
+    "qty_rule": "Per Foot",
+    "phase": "Pre-wire",
+    "labor_hours": 0.4,
+    "use_item_labor": 1,
+    "task": "Pull Cat6",
+    "skill": "Technician"
+   }
+  ],
+  "labor": [],
+  "source_system": "Sample",
+  "source_id": null
+ },
+ {
+  "package_name": "Conference Room AV",
+  "system": "Video",
+  "tier": null,
+  "tier_group": null,
+  "proposal_description": "<p>A 75 in display with a video conferencing bar for one-touch meetings.</p>",
+  "components": [
+   {
+    "component_type": "Item",
+    "item": "DEMO-DISP-75",
+    "package": null,
+    "qty": 1,
+    "qty_rule": "Per Package",
+    "phase": "Install",
+    "labor_hours": 0,
+    "use_item_labor": 1
+   },
+   {
+    "component_type": "Item",
+    "item": "DEMO-MNT-WALL",
+    "package": null,
+    "qty": 1,
+    "qty_rule": "Per Package",
+    "phase": "Install",
+    "labor_hours": 0,
+    "use_item_labor": 1
+   },
+   {
+    "component_type": "Item",
+    "item": "DEMO-VBAR",
+    "package": null,
+    "qty": 1,
+    "qty_rule": "Per Package",
+    "phase": "Install",
+    "labor_hours": 0,
+    "use_item_labor": 1
+   },
+   {
+    "component_type": "Item",
+    "item": "DEMO-CAT6",
+    "package": null,
+    "qty": 200,
+    "qty_rule": "Per Foot",
+    "phase": "Pre-wire",
+    "labor_hours": 0.75,
+    "use_item_labor": 1,
+    "task": "Pull Cat6 (2 runs)",
+    "skill": "Technician"
+   },
+   {
+    "component_type": "Item",
+    "item": "DEMO-KEYSTONE",
+    "package": null,
+    "qty": 4,
+    "qty_rule": "Per Package",
+    "phase": "Trim",
+    "labor_hours": 0.2,
+    "use_item_labor": 1,
+    "task": "Terminate jacks and plates",
+    "skill": "Technician"
+   }
+  ],
+  "labor": [
+   {
+    "phase": "Commissioning",
+    "hours": 0.5,
+    "basis": "Fixed",
+    "description": "Test call with the client",
+    "skill": "Lead Technician"
+   }
+  ],
+  "source_system": "Sample",
+  "source_id": null
+ },
+ {
+  "package_name": "Overhead Paging Zone",
+  "system": "Audio",
+  "tier": null,
+  "tier_group": null,
+  "proposal_description": "<p>A zone of 70V ceiling speakers for background music and paging.</p>",
+  "components": [
+   {
+    "component_type": "Item",
+    "item": "DEMO-SPK-COM",
+    "package": null,
+    "qty": 4,
+    "qty_rule": "Per Zone",
+    "phase": "Trim",
+    "labor_hours": 0,
+    "use_item_labor": 1
+   },
+   {
+    "component_type": "Item",
+    "item": "DEMO-WIRE-164",
+    "package": null,
+    "qty": 150,
+    "qty_rule": "Per Foot",
+    "phase": "Pre-wire",
+    "labor_hours": 0.5,
+    "use_item_labor": 1,
+    "task": "Pull speaker wire",
+    "skill": "Technician"
+   }
+  ],
+  "labor": [
+   {
+    "phase": "Programming",
+    "hours": 0.25,
+    "basis": "Per Zone",
+    "description": "Set zone level",
+    "skill": "Programmer"
+   }
+  ],
+  "source_system": "Sample",
+  "source_id": null
+ },
+ {
+  "package_name": "Commercial Audio Head-end",
+  "system": "Audio",
+  "tier": null,
+  "tier_group": null,
+  "proposal_description": "<p>Rack-mounted 70V mixer amplifier with paging priority.</p>",
+  "components": [
+   {
+    "component_type": "Item",
+    "item": "DEMO-AMP-70V",
+    "package": null,
+    "qty": 1,
+    "qty_rule": "Per Package",
+    "phase": "Install",
+    "labor_hours": 0,
+    "use_item_labor": 1
+   }
+  ],
+  "labor": [
+   {
+    "phase": "Project Management",
+    "hours": 2,
+    "basis": "Fixed",
+    "description": "Design and coordination with the general contractor",
+    "skill": "Project Manager"
+   }
+  ],
+  "source_system": "Sample",
+  "source_id": null
  }
 ]

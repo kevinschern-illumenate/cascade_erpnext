@@ -272,6 +272,7 @@ def _make_retainage_entry(doc) -> str:
 		"party": doc.customer,
 		"project": doc.project,
 	}
+	receivables = [receivable]
 	if amount > 0:
 		held["debit_in_account_currency"] = amount
 		receivable["credit_in_account_currency"] = amount
@@ -279,8 +280,36 @@ def _make_retainage_entry(doc) -> str:
 			receivable["reference_type"] = "Sales Invoice"
 			receivable["reference_name"] = doc.sales_invoice
 	else:
+		# Released: put each earlier invoice's retainage back on that invoice, so the client
+		# pays it against the invoice it was held from.
 		held["credit_in_account_currency"] = -amount
-		receivable["debit_in_account_currency"] = -amount
+		receivables = []
+		left = -amount
+		for prior in frappe.get_all(
+			DOCTYPE,
+			filters={
+				"sales_order": doc.sales_order,
+				"docstatus": 1,
+				"name": ("!=", doc.name),
+				"retainage_this_period": (">", 0),
+			},
+			fields=["sales_invoice", "retainage_this_period"],
+			order_by="application_no asc",
+		):
+			share = min(flt(prior.retainage_this_period), left)
+			if share <= 0 or not prior.sales_invoice:
+				continue
+			receivables.append(
+				{
+					**receivable,
+					"debit_in_account_currency": share,
+					"reference_type": "Sales Invoice",
+					"reference_name": prior.sales_invoice,
+				}
+			)
+			left = flt(left - share, 2)
+		if left > 0:
+			receivables.append({**receivable, "debit_in_account_currency": left})
 	je = frappe.get_doc(
 		{
 			"doctype": "Journal Entry",
@@ -290,7 +319,7 @@ def _make_retainage_entry(doc) -> str:
 			"user_remark": _("Retainage {0} on pay application {1} ({2})").format(
 				_("held") if amount > 0 else _("released"), doc.application_no, doc.name
 			),
-			"accounts": [held, receivable],
+			"accounts": [held, *receivables],
 		}
 	)
 	je.insert()
@@ -466,7 +495,9 @@ def job_financials(project: str) -> dict:
 	est_cost = 0.0
 	for o in orders:
 		for r in frappe.get_all(
-			"Sales Order Item", filters={"parent": o.name}, fields=["qty", "ci_unit_cost"]
+			"Sales Order Item",
+			filters={"parent": o.name},
+			fields=["qty", "ci_unit_cost"],
 		):
 			est_cost += flt(r.qty) * flt(r.ci_unit_cost)
 	tasks = frappe.get_all(
