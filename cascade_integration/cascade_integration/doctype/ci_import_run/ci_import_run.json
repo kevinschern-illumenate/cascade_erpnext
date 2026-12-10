@@ -1,0 +1,148 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "source_file",
+  "dry_run",
+  "col_1",
+  "import_catalog",
+  "import_customers",
+  "import_projects",
+  "import_invoices",
+  "status_section",
+  "status",
+  "started",
+  "finished",
+  "col_2",
+  "report_file",
+  "summary",
+  "log"
+ ],
+ "fields": [
+  {
+   "fieldname": "source_file",
+   "fieldtype": "Attach",
+   "label": "iPoint Extract (zip)",
+   "reqd": 1,
+   "description": "The zip made by <code>python -m cascade_integration.ipoint.prepare</code> from the iPoint extract folder."
+  },
+  {
+   "fieldname": "dry_run",
+   "fieldtype": "Check",
+   "label": "Dry Run",
+   "default": "1",
+   "description": "Plan and check everything, write nothing but the report."
+  },
+  {
+   "fieldname": "col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "import_catalog",
+   "fieldtype": "Check",
+   "label": "Catalog",
+   "default": "1",
+   "description": "Labor phases, brands, item groups, suppliers, items, prices and packages"
+  },
+  {
+   "fieldname": "import_customers",
+   "fieldtype": "Check",
+   "label": "Customers",
+   "default": "0",
+   "description": "Customers, addresses and contacts"
+  },
+  {
+   "fieldname": "import_projects",
+   "fieldtype": "Check",
+   "label": "Projects",
+   "default": "0"
+  },
+  {
+   "fieldname": "import_invoices",
+   "fieldtype": "Check",
+   "label": "Invoice History",
+   "default": "0",
+   "description": "Read-only legacy invoices with lines and payments (no ledger postings)"
+  },
+  {
+   "fieldname": "status_section",
+   "fieldtype": "Section Break",
+   "label": "Result"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nQueued\nRunning\nCompleted\nFailed",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "started",
+   "fieldtype": "Datetime",
+   "label": "Started",
+   "read_only": 1
+  },
+  {
+   "fieldname": "finished",
+   "fieldtype": "Datetime",
+   "label": "Finished",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "report_file",
+   "fieldtype": "Attach",
+   "label": "Report (zip)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "summary",
+   "fieldtype": "Markdown Editor",
+   "label": "Summary",
+   "read_only": 1
+  },
+  {
+   "fieldname": "log",
+   "fieldtype": "Code",
+   "label": "Log",
+   "read_only": 1,
+   "options": "Text"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-10 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cascade Integration",
+ "name": "CI Import Run",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "IMP-.#####",
+ "naming_rule": "Expression (old style)",
+ "track_changes": 1,
+ "description": "Runs the iPoint import (or a dry run) in the background and attaches the report."
+}

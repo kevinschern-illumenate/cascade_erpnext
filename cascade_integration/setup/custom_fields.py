@@ -284,6 +284,60 @@ TASK_FIELDS = [
 ]
 
 
+def _source_fields(after: str, quickbooks: bool = False, job: bool = False) -> list[dict]:
+	"""Where an imported record came from, so a second import updates it instead of copying it."""
+	fields = [
+		{
+			"fieldname": "ci_source_section",
+			"fieldtype": "Section Break",
+			"label": "Imported From",
+			"insert_after": after,
+			"collapsible": 1,
+		},
+		{
+			"fieldname": "ci_source_system",
+			"fieldtype": "Data",
+			"label": "Source System",
+			"insert_after": "ci_source_section",
+			"read_only": 1,
+			"no_copy": 1,
+		},
+		{
+			"fieldname": "ci_source_id",
+			"fieldtype": "Data",
+			"label": "Source ID",
+			"insert_after": "ci_source_system",
+			"read_only": 1,
+			"no_copy": 1,
+			"search_index": 1,
+		},
+	]
+	if quickbooks:
+		fields.append(
+			{
+				"fieldname": "ci_quickbooks_id",
+				"fieldtype": "Data",
+				"label": "QuickBooks ID",
+				"insert_after": "ci_source_id",
+				"read_only": 1,
+				"no_copy": 1,
+			}
+		)
+	if job:
+		fields.append(
+			{
+				"fieldname": "ci_ipoint_job",
+				"fieldtype": "Data",
+				"label": "iPoint Job",
+				"insert_after": "ci_source_id",
+				"read_only": 1,
+				"in_standard_filter": 1,
+				"description": "The QuickBooks Customer:Job this project was billed under in iPoint.",
+			}
+		)
+	return fields
+
+
 def get_custom_fields() -> dict[str, list[dict]]:
 	return {
 		"Item": ITEM_FIELDS,
@@ -324,7 +378,12 @@ def get_custom_fields() -> dict[str, list[dict]]:
 				"no_copy": 1,
 			},
 		],
+		"Customer": _source_fields("customer_details", quickbooks=True),
+		"Supplier": _source_fields("supplier_details", quickbooks=True),
+		"Address": _source_fields("links"),
+		"Contact": _source_fields("links"),
 		"Project": [
+			*_source_fields("notes", job=True),
 			{
 				"fieldname": "ci_site",
 				"fieldtype": "Link",
