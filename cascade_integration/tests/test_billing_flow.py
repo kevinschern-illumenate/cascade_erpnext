@@ -53,7 +53,9 @@ class TestBillingFlow(IntegrationTestCase):
 		self.assertAlmostEqual(
 			first.current_payment_due, first.gross_this_period - first.retainage_this_period, 2
 		)
-		self.assertAlmostEqual(first.total_retainage, first.total_completed_stored * 0.10, 1)
+		# Retainage is held on every line except deductive change orders.
+		held_on = sum(r.total_completed for r in first.lines if r.scheduled_value >= 0)
+		self.assertAlmostEqual(first.total_retainage, held_on * 0.10, 1)
 
 		si = frappe.get_doc("Sales Invoice", first.sales_invoice)
 		self.assertEqual(si.docstatus, 1)
