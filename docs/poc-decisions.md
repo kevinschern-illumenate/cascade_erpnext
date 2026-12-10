@@ -1,0 +1,46 @@
+# Proof of concept: choices made and questions for Cascade
+
+These were decided quickly to get something demoable. Each one is cheap to change now and
+expensive after go-live, so they are the things to get Cascade's reaction on.
+
+## Choices made in the proof of concept
+
+1. **Manufacturer is the stock Brand field**, not a new CI Manufacturer doctype. The plan lists
+   CI Manufacturer; Brand already filters, reports and prints. Add the doctype only if Cascade needs
+   manufacturer data Brand cannot hold (rep firm, dealer number, warranty terms).
+2. **Systems and phases are records, not fixed lists** (CI System, CI Phase), seeded from the plan.
+   Infrastructure was added as a system for wire and terminations not sold inside a package.
+3. **Labor bills as one service item per phase** (`LAB-PREWIRE`, `LAB-TRIM`, ...), qty in hours.
+   One labor line per phase per added package, in the same room. The alternative is one labor
+   line per phase per quote, which is shorter but loses the room.
+4. **Labor cost is a cost per hour on the phase**, not Activity Cost per employee yet. Good enough
+   to show margin; the full build switches to Activity Cost.
+5. **Material cost** comes from the Standard Buying price list, then valuation rate, then last
+   purchase rate.
+6. **Component labor is hours per package unit** (matching the plan's worked example table),
+   not hours per component unit. If a row has no hours, the item's default labor x quantity is used.
+7. **Quantity rules**: Per Package, Fixed (once per add), Per Zone, Per Foot. Per Foot's qty is the
+   footage estimate per unit, replaced by a measured run when one is entered.
+8. **A quote line's system is its package's system**, so the speaker wire in a speaker package
+   totals under Audio. A line added by hand takes the item's system.
+9. **Alternate groups use ERPNext's alternative-item flag**: the first component is the default,
+   the rest follow it as alternatives (not in the total, chosen at Make Sales Order). Optional
+   components are simply in or out when the package is added; tickable add-ons on the proposal
+   are a later, custom feature.
+10. **Location names are the path** (`Site / Floor / Room`), so they are unique across jobs and read
+    well in reports. Quote lines show just the room name.
+11. **Nested packages** are allowed to five levels; lines of the same item and phase are merged.
+12. **No quote builder page yet.** Packages are added with a dialog on the normal Quotation form.
+    The tree-and-lines builder page from the plan comes after Cascade reacts to the data model.
+
+## Questions to ask during the demo
+
+* How does Cascade price labor today: per phase, per system, one blended rate? Do clients see
+  labor per room, per system, or one labor total?
+* Are Good / Better / Best real today? Which package families have tiers?
+* Which quantity rules come up that these four do not cover (per circuit, per drop, per square foot)?
+* How are wire and spools bought: by the foot, by the spool, shared across rooms?
+* Should the proposal show part numbers and per-item prices, or only room and system totals?
+* What does a typical home have: how many rooms, packages, lines?
+* Which iPoint fields on items and packages actually get used (the export will tell us what exists)?
+* Who builds packages, and how often do they change?

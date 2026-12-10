@@ -1,0 +1,110 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:phase_name",
+ "creation": "2026-12-10 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "phase_name",
+  "sort_order",
+  "color",
+  "column_break_1",
+  "labor_item",
+  "cost_per_hour",
+  "requires_license"
+ ],
+ "fields": [
+  {
+   "fieldname": "phase_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Phase",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Sort Order"
+  },
+  {
+   "fieldname": "color",
+   "fieldtype": "Color",
+   "label": "Color"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Service item (UOM Hour) that bills this phase's labor on quotes. Its selling rate comes from the price list.",
+   "fieldname": "labor_item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Labor Item",
+   "options": "Item"
+  },
+  {
+   "description": "Loaded labor cost used for quote margin. Proof of concept only: the full build costs labor from Activity Cost per employee.",
+   "fieldname": "cost_per_hour",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Cost per Hour"
+  },
+  {
+   "default": "0",
+   "fieldname": "requires_license",
+   "fieldtype": "Check",
+   "label": "Requires Licensed Electrician"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-10 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cascade Integration",
+ "name": "CI Phase",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "sort_order",
+ "sort_order": "ASC",
+ "states": []
+}

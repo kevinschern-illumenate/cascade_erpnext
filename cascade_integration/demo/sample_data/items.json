@@ -1,0 +1,603 @@
+[
+ {
+  "item_code": "LAB-PREWIRE",
+  "item_name": "Pre-wire Labor",
+  "item_group": "Cascade Labor",
+  "brand": null,
+  "model_number": null,
+  "system": null,
+  "uom": "Hour",
+  "is_stock_item": 0,
+  "sell_rate": 115,
+  "cost_rate": 48,
+  "default_labor": {}
+ },
+ {
+  "item_code": "LAB-TRIM",
+  "item_name": "Trim Labor",
+  "item_group": "Cascade Labor",
+  "brand": null,
+  "model_number": null,
+  "system": null,
+  "uom": "Hour",
+  "is_stock_item": 0,
+  "sell_rate": 115,
+  "cost_rate": 48,
+  "default_labor": {}
+ },
+ {
+  "item_code": "LAB-INSTALL",
+  "item_name": "Install Labor",
+  "item_group": "Cascade Labor",
+  "brand": null,
+  "model_number": null,
+  "system": null,
+  "uom": "Hour",
+  "is_stock_item": 0,
+  "sell_rate": 125,
+  "cost_rate": 52,
+  "default_labor": {}
+ },
+ {
+  "item_code": "LAB-PROGRAM",
+  "item_name": "Programming Labor",
+  "item_group": "Cascade Labor",
+  "brand": null,
+  "model_number": null,
+  "system": null,
+  "uom": "Hour",
+  "is_stock_item": 0,
+  "sell_rate": 150,
+  "cost_rate": 65,
+  "default_labor": {}
+ },
+ {
+  "item_code": "LAB-COMMISSION",
+  "item_name": "Commissioning Labor",
+  "item_group": "Cascade Labor",
+  "brand": null,
+  "model_number": null,
+  "system": null,
+  "uom": "Hour",
+  "is_stock_item": 0,
+  "sell_rate": 135,
+  "cost_rate": 58,
+  "default_labor": {}
+ },
+ {
+  "item_code": "LAB-PM",
+  "item_name": "Project Management",
+  "item_group": "Cascade Labor",
+  "brand": null,
+  "model_number": null,
+  "system": null,
+  "uom": "Hour",
+  "is_stock_item": 0,
+  "sell_rate": 110,
+  "cost_rate": 55,
+  "default_labor": {}
+ },
+ {
+  "item_code": "LAB-ELECTRICAL",
+  "item_name": "Licensed Electrician Labor",
+  "item_group": "Cascade Labor",
+  "brand": null,
+  "model_number": null,
+  "system": null,
+  "uom": "Hour",
+  "is_stock_item": 0,
+  "sell_rate": 135,
+  "cost_rate": 62,
+  "default_labor": {}
+ },
+ {
+  "item_code": "DEMO-SPK-IC65",
+  "item_name": "6.5 in In-Ceiling Speaker (pair)",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-SPK-IC65",
+  "system": "Audio",
+  "uom": "Pair",
+  "is_stock_item": 1,
+  "sell_rate": 420,
+  "cost_rate": 210,
+  "default_labor": {
+   "Trim": 0.5
+  },
+  "watts": 0
+ },
+ {
+  "item_code": "DEMO-SPK-IC80",
+  "item_name": "8 in In-Ceiling Speaker (pair)",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-SPK-IC80",
+  "system": "Audio",
+  "uom": "Pair",
+  "is_stock_item": 1,
+  "sell_rate": 640,
+  "cost_rate": 320,
+  "default_labor": {
+   "Trim": 0.5
+  }
+ },
+ {
+  "item_code": "DEMO-SPK-IC65-ECO",
+  "item_name": "6.5 in In-Ceiling Speaker, economy (pair)",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-SPK-IC65-ECO",
+  "system": "Audio",
+  "uom": "Pair",
+  "is_stock_item": 1,
+  "sell_rate": 240,
+  "cost_rate": 115,
+  "default_labor": {
+   "Trim": 0.5
+  }
+ },
+ {
+  "item_code": "DEMO-SPK-IC65-PRO",
+  "item_name": "6.5 in In-Ceiling Speaker, reference (pair)",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-SPK-IC65-PRO",
+  "system": "Audio",
+  "uom": "Pair",
+  "is_stock_item": 1,
+  "sell_rate": 1150,
+  "cost_rate": 575,
+  "default_labor": {
+   "Trim": 0.6
+  }
+ },
+ {
+  "item_code": "DEMO-BRKT-PC65",
+  "item_name": "Pre-construction Bracket, 6.5 in",
+  "item_group": "Cascade Wire and Parts",
+  "brand": "Sample Brand",
+  "model_number": "SB-BRKT-PC65",
+  "system": "Audio",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 18,
+  "cost_rate": 7.5,
+  "default_labor": {
+   "Pre-wire": 0.1
+  }
+ },
+ {
+  "item_code": "DEMO-WIRE-164",
+  "item_name": "16/4 Speaker Wire, in-wall rated",
+  "item_group": "Cascade Wire and Parts",
+  "brand": "Sample Brand",
+  "model_number": "SB-WIRE-164",
+  "system": "Infrastructure",
+  "uom": "Foot",
+  "is_stock_item": 1,
+  "sell_rate": 0.55,
+  "cost_rate": 0.21,
+  "default_labor": {}
+ },
+ {
+  "item_code": "DEMO-AMP-CH",
+  "item_name": "Amplifier Channel (allocation of a multi-channel amp)",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-AMP-CH",
+  "system": "Audio",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 160,
+  "cost_rate": 80,
+  "default_labor": {
+   "Install": 0.1
+  },
+  "notes_text": "Placeholder for amplifier sizing. Real amps are picked from the channel count."
+ },
+ {
+  "item_code": "DEMO-AMP-16CH",
+  "item_name": "16-Channel Streaming Amplifier",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-AMP-16CH",
+  "system": "Audio",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 2400,
+  "cost_rate": 1250,
+  "default_labor": {
+   "Install": 1.0,
+   "Programming": 1.0
+  },
+  "rack_units": 2,
+  "watts": 600,
+  "btu_h": 410
+ },
+ {
+  "item_code": "DEMO-AVR-9",
+  "item_name": "9.2 AV Receiver",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-AVR-9",
+  "system": "Video",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 2200,
+  "cost_rate": 1300,
+  "default_labor": {
+   "Install": 1.0,
+   "Programming": 1.5
+  },
+  "watts": 500,
+  "btu_h": 600
+ },
+ {
+  "item_code": "DEMO-TV-MNT-ART",
+  "item_name": "Articulating TV Wall Mount, 55-85 in",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-TV-MNT-ART",
+  "system": "Video",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 289,
+  "cost_rate": 140,
+  "default_labor": {
+   "Install": 0.75
+  }
+ },
+ {
+  "item_code": "DEMO-HDMI-IP",
+  "item_name": "HDMI over IP Transmitter/Receiver Pair",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-HDMI-IP",
+  "system": "Video",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 780,
+  "cost_rate": 420,
+  "default_labor": {
+   "Install": 0.5,
+   "Programming": 0.25
+  },
+  "poe_watts": 13
+ },
+ {
+  "item_code": "DEMO-REC-BOX",
+  "item_name": "Recessed Power/Data TV Box",
+  "item_group": "Cascade Wire and Parts",
+  "brand": "Sample Brand",
+  "model_number": "SB-REC-BOX",
+  "system": "Video",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 65,
+  "cost_rate": 28,
+  "default_labor": {
+   "Pre-wire": 0.35
+  }
+ },
+ {
+  "item_code": "DEMO-SOUNDBAR",
+  "item_name": "Powered Soundbar",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-SOUNDBAR",
+  "system": "Audio",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 899,
+  "cost_rate": 520,
+  "default_labor": {
+   "Install": 0.5
+  }
+ },
+ {
+  "item_code": "DEMO-WAP-6E",
+  "item_name": "Wi-Fi 6E Ceiling Access Point",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-WAP-6E",
+  "system": "Network",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 329,
+  "cost_rate": 189,
+  "default_labor": {
+   "Trim": 0.25,
+   "Programming": 0.25
+  },
+  "poe_watts": 22
+ },
+ {
+  "item_code": "DEMO-CAT6",
+  "item_name": "Cat6 Cable, CMR",
+  "item_group": "Cascade Wire and Parts",
+  "brand": "Sample Brand",
+  "model_number": "SB-CAT6",
+  "system": "Infrastructure",
+  "uom": "Foot",
+  "is_stock_item": 1,
+  "sell_rate": 0.42,
+  "cost_rate": 0.16,
+  "default_labor": {}
+ },
+ {
+  "item_code": "DEMO-KEYSTONE",
+  "item_name": "Cat6 Keystone Jack",
+  "item_group": "Cascade Wire and Parts",
+  "brand": "Sample Brand",
+  "model_number": "SB-KEYSTONE",
+  "system": "Infrastructure",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 9,
+  "cost_rate": 3.2,
+  "default_labor": {}
+ },
+ {
+  "item_code": "DEMO-PLATE-1",
+  "item_name": "Wall Plate, 1-port",
+  "item_group": "Cascade Wire and Parts",
+  "brand": "Sample Brand",
+  "model_number": "SB-PLATE-1",
+  "system": "Infrastructure",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 6,
+  "cost_rate": 1.9,
+  "default_labor": {}
+ },
+ {
+  "item_code": "DEMO-RACK-12U",
+  "item_name": "12U Wall-Mount Equipment Rack",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-RACK-12U",
+  "system": "Network",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 540,
+  "cost_rate": 290,
+  "default_labor": {
+   "Install": 1.0
+  },
+  "rack_units": 0,
+  "weight_lbs": 48
+ },
+ {
+  "item_code": "DEMO-SW-24P",
+  "item_name": "24-Port PoE+ Managed Switch",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-SW-24P",
+  "system": "Network",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 899,
+  "cost_rate": 520,
+  "default_labor": {
+   "Install": 0.5,
+   "Programming": 0.75
+  },
+  "rack_units": 1,
+  "watts": 420,
+  "btu_h": 1430
+ },
+ {
+  "item_code": "DEMO-RTR",
+  "item_name": "Gateway Router",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-RTR",
+  "system": "Network",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 499,
+  "cost_rate": 280,
+  "default_labor": {
+   "Install": 0.25,
+   "Programming": 0.75
+  },
+  "rack_units": 1,
+  "watts": 30
+ },
+ {
+  "item_code": "DEMO-UPS-1500",
+  "item_name": "1500 VA Rack UPS",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-UPS-1500",
+  "system": "Network",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 780,
+  "cost_rate": 430,
+  "default_labor": {
+   "Install": 0.5
+  },
+  "rack_units": 2,
+  "weight_lbs": 52
+ },
+ {
+  "item_code": "DEMO-PATCH-24",
+  "item_name": "24-Port Cat6 Patch Panel",
+  "item_group": "Cascade Wire and Parts",
+  "brand": "Sample Brand",
+  "model_number": "SB-PATCH-24",
+  "system": "Network",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 120,
+  "cost_rate": 48,
+  "default_labor": {
+   "Install": 0.75
+  },
+  "rack_units": 1
+ },
+ {
+  "item_code": "DEMO-CAM-4K",
+  "item_name": "4K Turret IP Camera",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-CAM-4K",
+  "system": "Surveillance",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 429,
+  "cost_rate": 240,
+  "default_labor": {
+   "Trim": 0.5,
+   "Programming": 0.25
+  },
+  "poe_watts": 9
+ },
+ {
+  "item_code": "DEMO-CAM-JBOX",
+  "item_name": "Camera Junction Box",
+  "item_group": "Cascade Wire and Parts",
+  "brand": "Sample Brand",
+  "model_number": "SB-CAM-JBOX",
+  "system": "Surveillance",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 45,
+  "cost_rate": 18,
+  "default_labor": {
+   "Trim": 0.15
+  }
+ },
+ {
+  "item_code": "DEMO-NVR-8",
+  "item_name": "8-Channel NVR, 4 TB",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-NVR-8",
+  "system": "Surveillance",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 899,
+  "cost_rate": 520,
+  "default_labor": {
+   "Install": 0.5,
+   "Programming": 1.0
+  },
+  "rack_units": 1
+ },
+ {
+  "item_code": "DEMO-DIM-ELV",
+  "item_name": "Smart Dimmer, ELV",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-DIM-ELV",
+  "system": "Lighting Control",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 215,
+  "cost_rate": 118,
+  "default_labor": {
+   "Trim": 0.4,
+   "Programming": 0.15
+  }
+ },
+ {
+  "item_code": "DEMO-KPD-6",
+  "item_name": "6-Button Keypad",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-KPD-6",
+  "system": "Lighting Control",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 289,
+  "cost_rate": 160,
+  "default_labor": {
+   "Trim": 0.4,
+   "Programming": 0.25
+  }
+ },
+ {
+  "item_code": "DEMO-PLATE-DEC2",
+  "item_name": "Decorator Wall Plate, 2-gang",
+  "item_group": "Cascade Wire and Parts",
+  "brand": "Sample Brand",
+  "model_number": "SB-PLATE-DEC2",
+  "system": "Lighting Control",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 14,
+  "cost_rate": 5,
+  "default_labor": {}
+ },
+ {
+  "item_code": "DEMO-PROC",
+  "item_name": "Control Processor",
+  "item_group": "Cascade Equipment",
+  "brand": "Sample Brand",
+  "model_number": "SB-PROC",
+  "system": "Control",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 1450,
+  "cost_rate": 820,
+  "default_labor": {
+   "Install": 0.5,
+   "Programming": 3.0
+  },
+  "rack_units": 1
+ },
+ {
+  "item_code": "DEMO-BOX-1G-NW",
+  "item_name": "1-Gang Box, new work",
+  "item_group": "Cascade Wire and Parts",
+  "brand": "Sample Brand",
+  "model_number": "SB-BOX-1G-NW",
+  "system": "Electrical",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 3.5,
+  "cost_rate": 0.9,
+  "default_labor": {}
+ },
+ {
+  "item_code": "DEMO-RCPT-DUP",
+  "item_name": "Duplex Receptacle, 15 A",
+  "item_group": "Cascade Wire and Parts",
+  "brand": "Sample Brand",
+  "model_number": "SB-RCPT-DUP",
+  "system": "Electrical",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 6.5,
+  "cost_rate": 1.8,
+  "default_labor": {}
+ },
+ {
+  "item_code": "DEMO-PLATE-DUP",
+  "item_name": "Duplex Wall Plate",
+  "item_group": "Cascade Wire and Parts",
+  "brand": "Sample Brand",
+  "model_number": "SB-PLATE-DUP",
+  "system": "Electrical",
+  "uom": "Nos",
+  "is_stock_item": 1,
+  "sell_rate": 3,
+  "cost_rate": 0.6,
+  "default_labor": {}
+ },
+ {
+  "item_code": "DEMO-NM-122",
+  "item_name": "12/2 NM-B Cable",
+  "item_group": "Cascade Wire and Parts",
+  "brand": "Sample Brand",
+  "model_number": "SB-NM-122",
+  "system": "Electrical",
+  "uom": "Foot",
+  "is_stock_item": 1,
+  "sell_rate": 0.95,
+  "cost_rate": 0.42,
+  "default_labor": {}
+ }
+]

@@ -1,0 +1,205 @@
+# Copyright (c) 2026, Cascade Integration and contributors
+# For license information, please see license.txt
+
+"""Load placeholder demo data: items, prices, packages, one job with a location tree and a quote.
+
+    bench --site <site> execute cascade_integration.demo.load.run
+
+Run it after the ERPNext setup wizard (it needs a company and the standard price lists).
+It is safe to run twice: existing records are kept, and a second run makes a new quote.
+
+Every record here is a placeholder shaped like the iPoint export will be (item code,
+manufacturer, model, system, unit, sell, cost, labor hours by phase; packages as
+components plus labor). Items carry ``ci_source_system = "Sample"`` so they are easy to
+find and remove once the real catalog is imported.
+"""
+
+import json
+from pathlib import Path
+
+import frappe
+from frappe.utils import nowdate
+
+from cascade_integration.api.locations import create_tree
+from cascade_integration.api.packages import expand_into
+from cascade_integration.install import PHASES, seed_masters
+
+DATA = Path(__file__).parent / "sample_data"
+SOURCE = "Sample"
+ITEM_GROUPS = ("Cascade Equipment", "Cascade Wire and Parts", "Cascade Labor")
+UOMS = {"Foot": 0, "Hour": 0, "Pair": 1, "Nos": 1}
+
+
+def _json(name):
+	return json.loads((DATA / name).read_text())
+
+
+def run(make_quote: bool = True, commit: bool = True):
+	company = frappe.defaults.get_global_default("company") or frappe.db.get_value("Company", {}, "name")
+	if not company:
+		frappe.throw("Finish the ERPNext setup wizard first (no Company found).")
+	seed_masters()
+	_masters()
+	_items()
+	_phase_labor()
+	_packages()
+	quotation = _demo_job(company) if make_quote else None
+	if commit:
+		frappe.db.commit()
+	print(f"Demo data loaded. Quotation: {quotation}")
+	return quotation
+
+
+def _ensure(doctype, name, values):
+	if not frappe.db.exists(doctype, name):
+		frappe.get_doc({"doctype": doctype, **values}).insert(ignore_permissions=True)
+
+
+def _masters():
+	for uom, whole in UOMS.items():
+		_ensure("UOM", uom, {"uom_name": uom, "must_be_whole_number": whole})
+	root = frappe.db.get_value("Item Group", {"is_group": 1, "parent_item_group": ["in", ("", None)]}, "name")
+	for group in ITEM_GROUPS:
+		_ensure("Item Group", group, {"item_group_name": group, "parent_item_group": root, "is_group": 0})
+	_ensure("Brand", "Sample Brand", {"brand": "Sample Brand"})
+	_ensure(
+		"Price List",
+		"Standard Selling",
+		{"price_list_name": "Standard Selling", "selling": 1, "currency": _currency()},
+	)
+	_ensure(
+		"Price List",
+		"Standard Buying",
+		{"price_list_name": "Standard Buying", "buying": 1, "currency": _currency()},
+	)
+
+
+def _currency():
+	company = frappe.defaults.get_global_default("company")
+	return frappe.db.get_value("Company", company, "default_currency") or "USD"
+
+
+def _price(item_code, price_list, rate):
+	if not rate or frappe.db.exists("Item Price", {"item_code": item_code, "price_list": price_list}):
+		return
+	frappe.get_doc(
+		{"doctype": "Item Price", "item_code": item_code, "price_list": price_list, "price_list_rate": rate}
+	).insert(ignore_permissions=True)
+
+
+def _items():
+	for row in _json("items.json"):
+		code = row["item_code"]
+		if not frappe.db.exists("Item", code):
+			doc = frappe.get_doc(
+				{
+					"doctype": "Item",
+					"item_code": code,
+					"item_name": row["item_name"],
+					"description": row.get("notes_text") or row["item_name"],
+					"item_group": row["item_group"],
+					"stock_uom": row["uom"],
+					"is_stock_item": row["is_stock_item"],
+					"include_item_in_manufacturing": 0,
+					"brand": row.get("brand"),
+					"valuation_rate": row["cost_rate"],
+					"ci_model_number": row.get("model_number"),
+					"ci_system": row.get("system"),
+					"ci_rack_units": row.get("rack_units"),
+					"ci_watts": row.get("watts"),
+					"ci_btu_h": row.get("btu_h"),
+					"ci_poe_watts": row.get("poe_watts"),
+					"ci_weight_lbs": row.get("weight_lbs"),
+					"ci_source_system": SOURCE,
+					"ci_source_id": code,
+					"ci_default_labor": [{"phase": p, "hours": h} for p, h in row["default_labor"].items()],
+				}
+			)
+			doc.insert(ignore_permissions=True)
+		_price(code, "Standard Selling", row["sell_rate"])
+		_price(code, "Standard Buying", row["cost_rate"])
+
+
+def _phase_labor():
+	costs = {r["item_code"]: r["cost_rate"] for r in _json("items.json")}
+	for phase, item_code, _licensed in PHASES:
+		doc = frappe.get_doc("CI Phase", phase)
+		if not doc.labor_item and frappe.db.exists("Item", item_code):
+			doc.labor_item = item_code
+		if not doc.cost_per_hour:
+			doc.cost_per_hour = costs.get(item_code, 0)
+		doc.save(ignore_permissions=True)
+
+
+def _packages():
+	rows = _json("packages.json")
+	# Nested packages last, so the packages they include exist first.
+	rows.sort(key=lambda r: any(c["component_type"] == "Package" for c in r["components"]))
+	for row in rows:
+		if frappe.db.exists("CI Package", row["package_name"]):
+			continue
+		frappe.get_doc({"doctype": "CI Package", **{k: v for k, v in row.items() if v is not None}}).insert(
+			ignore_permissions=True
+		)
+
+
+def _customer(name):
+	if frappe.db.exists("Customer", name):
+		return name
+	group = frappe.db.get_single_value("Selling Settings", "customer_group") or frappe.db.get_value(
+		"Customer Group", {"is_group": 0}, "name"
+	)
+	territory = frappe.db.get_single_value("Selling Settings", "territory") or frappe.db.get_value(
+		"Territory", {"is_group": 0}, "name"
+	)
+	return (
+		frappe.get_doc(
+			{
+				"doctype": "Customer",
+				"customer_name": name,
+				"customer_type": "Individual",
+				"customer_group": group,
+				"territory": territory,
+			}
+		)
+		.insert(ignore_permissions=True)
+		.name
+	)
+
+
+def _demo_job(company):
+	job = _json("demo_job.json")
+	customer = _customer(job["customer"])
+	site = create_tree(job["site"], customer, job["tree"])
+	rooms = {
+		r.location_name: r.name
+		for r in frappe.get_all(
+			"CI Location",
+			filters={"customer": customer, "location_type": "Room"},
+			fields=["name", "location_name"],
+		)
+	}
+	quote = frappe.get_doc(
+		{
+			"doctype": "Quotation",
+			"quotation_to": "Customer",
+			"party_name": customer,
+			"company": company,
+			"transaction_date": nowdate(),
+			"order_type": "Sales",
+			"selling_price_list": "Standard Selling",
+			"currency": _currency(),
+			"ci_site": site,
+		}
+	)
+	for add in job["adds"]:
+		expand_into(
+			quote,
+			add["package"],
+			rooms[add["room"]],
+			units=add.get("units", 1),
+			zones=add.get("zones", 1),
+			run_length_ft=add.get("run_length_ft"),
+		)
+	quote.insert(ignore_permissions=True)
+	return quote.name

@@ -1,0 +1,123 @@
+# Cascade Integration
+
+Custom Frappe app for Cascade on ERPNext v16 (with Frappe CRM and Frappe HR). It replaces the
+selling side of D-Tools and iPoint: a product library with integrator fields, a package engine
+that expands into quote lines with labor by phase, and quotes organized by room, system and phase.
+
+**Status: proof of concept.** It covers the demoable core of the build plan (modules 3 to 5, in
+part) so Cascade can react to it. Data is placeholder until the iPoint export is available.
+
+## What is in the proof of concept
+
+| Area | What you can do |
+| --- | --- |
+| Product library | Item has an **Integrator** tab: model number, system, data sheet, discontinued, rack units, watts, BTU/h, PoE watts, weight, default labor hours per phase, and the source system and ID it was imported from. Manufacturer is the stock Brand. |
+| Systems and phases | **CI System** (Audio, Video, Network, Control, Lighting Control, Security, Surveillance, Shades, Electrical, Infrastructure) and **CI Phase** (Pre-wire, Trim, Install, Programming, Commissioning, Project Management, Electrical). Each phase names the service item that bills its labor and a cost per hour. |
+| Job locations | **CI Location** tree per job: Site, Building, Floor, Room, Area, Rack. Names are the readable path (`Henderson Residence (Demo) / Main Floor / Kitchen`). "Add Rooms" on a site or floor adds many at once. |
+| Package engine | **CI Package**: system, Good / Better / Best tier, proposal text and image, components (item or nested package, quantity rule, phase, labor hours, optional, alternate group) and extra labor rows. The form shows sell, cost, margin and labor hours for one unit, and "Preview Expansion" shows the lines for any units, zones and cable length. |
+| Quoting | On a Quotation, set the **Job Site**, then **Cascade > Add Package** picks a room and a package, previews the lines, and writes real quote lines: materials, then one labor line per phase, all sharing a package instance ID. **Copy Room** copies a room's lines to other rooms. **Remove Package** removes one added package. **Totals by Room / System / Phase** shows sell, cost, margin and labor hours. Every line has location, system, phase, package, unit cost and margin; the quote has total cost, margin and labor hours. |
+| Proposal print | **Cascade Proposal by Room** print format: each room with its equipment grouped by system, its labor, its alternatives, and a room subtotal. |
+| Demo data | 40 placeholder items (33 products, 7 labor items), 10 packages (including the plan's worked ceiling speaker example, Good / Better / Best tiers, an alternate group, an optional component and a nested Media Room package) and a demo house with a 13-package quote. |
+
+Lines are ordinary Quotation Items, so stock reports, printing, "Make Sales Order" and the rest of
+ERPNext keep working. The location, system and phase fields are also on Sales Order Item, so they
+carry over to the order.
+
+See [docs/poc-decisions.md](docs/poc-decisions.md) for the choices made in the proof of concept and
+the questions to ask Cascade during the demo.
+
+## Package rules
+
+When a package is added to a room you give **units** (how many), **zones** (default 1) and,
+optionally, a **measured cable run** in feet.
+
+| Quantity rule | Quantity on the quote |
+| --- | --- |
+| Per Package | qty x units |
+| Fixed | qty, once per add |
+| Per Zone | qty x zones |
+| Per Foot | qty is feet per unit (qty x units), unless a measured run is entered, which replaces it |
+
+* **Component labor** is hours per package unit in the row's phase, scaled the same way as the row.
+  When a row has no hours, the item's default labor (Integrator tab) x quantity is used.
+* **Package labor rows** add labor not tied to a component (programming per zone, project
+  management) with their own basis: Per Package, Per Zone or Fixed.
+* **Alternate groups**: the first component of a group is the default; the others are added as
+  ERPNext alternative lines right after it. Alternatives are shown on the quote but are not in the
+  total or the labor hours, and the client's choice is made at "Make Sales Order".
+* **Optional** components are left out unless "Include optional components" is ticked.
+* **Nested packages** expand recursively (up to five levels); a package that includes itself is refused.
+* Labor becomes one quote line per phase per added package, using the phase's labor item.
+* Editing a package never changes quotes already built from it.
+
+The rules are in `cascade_integration/cascade_integration/package_engine.py`, which is plain Python
+and unit tested without a site (`python -m unittest discover -s tests/unit`).
+
+## Setting up a proof-of-concept site (Frappe Cloud)
+
+1. Create a bench on **version-16** with the apps **ERPNext**, **CRM** and **HR**, and add this
+   repository as a custom app (branch `main` once merged, or the pull request branch to try it early).
+2. Create a site with ERPNext, CRM, HR and Cascade Integration installed.
+3. Finish the ERPNext setup wizard (company, currency USD, fiscal year).
+4. Load the demo data from the bench console or a shell on the bench:
+
+   ```
+   bench --site <site> execute cascade_integration.demo.load.run
+   ```
+
+   It prints the name of the demo quotation. Running it again keeps the existing records and
+   makes another quote.
+5. Open the quotation: **Cascade > Totals by Room / System / Phase**, **Add Package**, **Copy Room**,
+   then **Print > Cascade Proposal by Room**.
+
+## Demo script (about 15 minutes)
+
+1. **Item** `DEMO-SPK-IC65`: the Integrator tab, default labor by phase, source system.
+2. **CI Package** "Ceiling Speaker Pair": the worked example from the plan. Components with quantity
+   rules and labor, the alternate speaker group, programming per zone. "Preview Expansion" with
+   3 units, 2 zones.
+3. **CI Package** "Media Room": a package made of packages.
+4. **CI Location** tree for the demo house.
+5. **Quotation** for the demo house: lines by room and system, Totals by Room / System / Phase,
+   margin, Add Package (Good vs Better vs Best in the Primary Bedroom), Copy Room (Kitchen to
+   Office), Remove Package.
+6. **Print** the Cascade Proposal by Room, then **Make Sales Order** to show the fields carry over.
+
+## Replacing the placeholder data with iPoint data
+
+The sample files in `cascade_integration/demo/sample_data/` are shaped like the import the real
+catalog needs, so the iPoint extract can be mapped onto them:
+
+* `items.json`: item code, name, item group, brand (manufacturer), model, system, unit, stock item,
+  sell rate, cost rate, default labor hours by phase, rack units, watts, BTU/h, PoE watts, weight.
+* `packages.json`: package name, system, tier, proposal text, components (item or package, qty,
+  quantity rule, phase, labor hours, optional, alternate group, notes) and labor rows.
+
+Imported records should set `ci_source_system` (for example `iPoint`) and `ci_source_id` on Items,
+and `source_system` / `source_id` on CI Package, so re-imports can match them. Demo records use
+`Sample` and can be found and deleted with a filter on that field.
+
+## Not in the proof of concept (from the plan, for later phases)
+
+Quote builder Desk page (tree on the left, lines in the middle), margin approval workflow, Good /
+Better / Best whole-package swaps and tickable add-ons on the proposal, branded web proposal with
+e-signature and deposit, distributor price feeds, wire spool rounding at purchase, amplifier
+sizing from channels, labor cost from Activity Cost per employee, project and task generation,
+dispatch, technician app, change orders, progress billing, job cost and WIP, service and the plan
+designer.
+
+## Development
+
+```
+python -m unittest discover -s tests/unit          # package engine, no site needed
+bench --site <site> run-tests --app cascade_integration   # integration tests on a site
+ruff check . && ruff format --check .
+```
+
+Patterns are adapted from the ilLumenate app (`illumenate_lighting`): custom fields created in
+code at install and migrate, a schedule-to-quote converter that writes ordinary quote lines, and
+tab-indented, ruff-formatted Python. This app does not depend on it.
+
+## License
+
+MIT

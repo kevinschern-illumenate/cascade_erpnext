@@ -1,0 +1,79 @@
+{
+ "customer": "Henderson Residence (Demo)",
+ "site": "Henderson Residence (Demo)",
+ "tree": {
+  "Main Floor": {
+   "Kitchen": {},
+   "Great Room": {},
+   "Primary Bedroom": {},
+   "Office": {}
+  },
+  "Lower Level": {
+   "Media Room": {},
+   "Mechanical Room": {}
+  },
+  "Exterior": {
+   "Front Entry": {},
+   "Back Patio": {}
+  }
+ },
+ "adds": [
+  {
+   "room": "Mechanical Room",
+   "package": "Network Head-end"
+  },
+  {
+   "room": "Kitchen",
+   "package": "Ceiling Speaker Pair",
+   "units": 1
+  },
+  {
+   "room": "Kitchen",
+   "package": "Keypad Lighting Scene"
+  },
+  {
+   "room": "Great Room",
+   "package": "Ceiling Speaker Pair",
+   "units": 2
+  },
+  {
+   "room": "Great Room",
+   "package": "TV Location"
+  },
+  {
+   "room": "Great Room",
+   "package": "Wireless Access Point"
+  },
+  {
+   "room": "Primary Bedroom",
+   "package": "Ceiling Speaker Pair, Good"
+  },
+  {
+   "room": "Primary Bedroom",
+   "package": "TV Location"
+  },
+  {
+   "room": "Office",
+   "package": "Wireless Access Point"
+  },
+  {
+   "room": "Office",
+   "package": "Duplex Receptacle, New Work",
+   "units": 2
+  },
+  {
+   "room": "Media Room",
+   "package": "Media Room"
+  },
+  {
+   "room": "Front Entry",
+   "package": "Surveillance Camera"
+  },
+  {
+   "room": "Back Patio",
+   "package": "Surveillance Camera",
+   "units": 2,
+   "run_length_ft": 310
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+# Copyright (c) 2026, Cascade Integration and contributors
+# For license information, please see license.txt
+
+"""End to end on a site: demo data, package expansion into a quotation, copy and remove."""
+
+import frappe
+from frappe.tests import IntegrationTestCase
+
+from cascade_integration.api import packages
+from cascade_integration.api.quotation import quote_summary
+from cascade_integration.demo import load
+
+
+class TestQuoteFlow(IntegrationTestCase):
+	"""Lives outside a doctype folder so ERPNext's test records are not generated: the demo
+	loader makes every record it needs."""
+
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		cls.quotation = load.run(make_quote=True, commit=False)
+
+	def test_package_summary(self):
+		pkg = frappe.get_doc("CI Package", "Ceiling Speaker Pair")
+		self.assertEqual(pkg.total_labor_hours, 1.6)
+		self.assertGreater(pkg.estimated_sell, pkg.estimated_cost)
+
+	def test_demo_quote_has_rooms_systems_and_labor(self):
+		doc = frappe.get_doc("Quotation", self.quotation)
+		self.assertTrue(all(row.ci_location for row in doc.items))
+		self.assertTrue(all(row.ci_system for row in doc.items))
+		labor = [row for row in doc.items if row.ci_line_type == "Labor"]
+		self.assertTrue(labor and all(row.ci_phase and row.uom == "Hour" for row in labor))
+		self.assertAlmostEqual(doc.ci_labor_hours, sum(row.qty for row in labor if not row.is_alternative), 2)
+		self.assertGreater(doc.ci_margin_pct, 0)
+		alternatives = [row for row in doc.items if row.is_alternative]
+		self.assertTrue(alternatives)
+		self.assertEqual(doc.total, sum(row.amount for row in doc.items if not row.is_alternative))
+		summary = quote_summary(doc.name)
+		self.assertAlmostEqual(sum(g["sell"] for g in summary["location"]), doc.total, 2)
+
+	def test_add_copy_and_remove(self):
+		doc = frappe.get_doc("Quotation", self.quotation)
+		kitchen = next(r.ci_location for r in doc.items if r.ci_location.endswith("Kitchen"))
+		office = next(r.ci_location for r in doc.items if r.ci_location.endswith("Office"))
+		before = len(doc.items)
+
+		result = packages.add_package(doc.name, "Wireless Access Point", kitchen, units=2)
+		doc.reload()
+		added = [r for r in doc.items if r.ci_package_instance == result["instance"]]
+		self.assertEqual(len(added), result["lines"])
+		self.assertEqual(next(r.qty for r in added if r.item_code == "DEMO-WAP-6E"), 2)
+
+		kitchen_lines = len([r for r in doc.items if r.ci_location == kitchen])
+		copied = packages.copy_room(doc.name, kitchen, [office])
+		self.assertEqual(copied, kitchen_lines)
+
+		packages.remove_package_instance(doc.name, result["instance"])
+		doc.reload()
+		self.assertFalse([r for r in doc.items if r.ci_package_instance == result["instance"]])
+		self.assertEqual(len(doc.items), before + copied)
+
+	def test_nested_package_cycle_is_refused(self):
+		pkg = frappe.get_doc("CI Package", "TV Location")
+		pkg.append("components", {"component_type": "Package", "package": "Media Room", "qty": 1})
+		self.assertRaises(frappe.ValidationError, pkg.save)

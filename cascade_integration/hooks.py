@@ -1,0 +1,42 @@
+app_name = "cascade_integration"
+app_title = "Cascade Integration"
+app_publisher = "Cascade Integration"
+app_description = (
+	"Integrator workflows for Cascade on ERPNext: packages, job locations, quoting by room, system and phase"
+)
+app_email = "dev@cascade-integration.invalid"
+app_license = "mit"
+
+required_apps = ["erpnext"]
+
+add_to_apps_screen = [
+	{
+		"name": "cascade_integration",
+		"logo": "/assets/erpnext/images/erpnext-logo.svg",
+		"title": "Cascade",
+		"route": "/app/ci-package",
+	}
+]
+
+# Desk scripts
+doctype_js = {"Quotation": "public/js/quotation.js"}
+
+# Install and migrate
+after_install = "cascade_integration.install.after_install"
+after_migrate = "cascade_integration.install.after_migrate"
+
+# Document events
+doc_events = {
+	"Quotation": {
+		"validate": "cascade_integration.api.quotation.validate",
+	},
+}
+
+# Jinja helpers for the proposal print format
+jinja = {
+	"methods": [
+		"cascade_integration.api.quotation.group_by_location",
+	],
+}
+
+fixtures = []
