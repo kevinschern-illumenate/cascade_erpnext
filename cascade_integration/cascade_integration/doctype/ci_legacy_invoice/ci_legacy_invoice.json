@@ -1,0 +1,339 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "invoice_number",
+  "doc_type",
+  "status",
+  "customer",
+  "job_name",
+  "project",
+  "col_1",
+  "invoice_date",
+  "due_date",
+  "date_paid",
+  "terms",
+  "proposal_name",
+  "payment_stage",
+  "col_2",
+  "sales_rep",
+  "class",
+  "po_number",
+  "totals_section",
+  "subtotal",
+  "tax_rate",
+  "tax",
+  "col_3",
+  "grand_total",
+  "paid",
+  "outstanding",
+  "lines_section",
+  "lines",
+  "payments_section",
+  "payments",
+  "addresses_section",
+  "bill_to",
+  "ship_to",
+  "col_4",
+  "notes_printed",
+  "notes_internal",
+  "ci_source_system",
+  "ci_source_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "invoice_number",
+   "fieldtype": "Data",
+   "label": "iPoint Invoice Number",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "doc_type",
+   "fieldtype": "Select",
+   "label": "Document Type",
+   "options": "Invoice\nCredit Memo\nRecurring Template\nEstimate\nVoid",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Data",
+   "label": "iPoint Status",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "job_name",
+   "fieldtype": "Data",
+   "label": "Job",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "invoice_date",
+   "fieldtype": "Date",
+   "label": "Invoice Date",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Due Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "date_paid",
+   "fieldtype": "Date",
+   "label": "Date Paid",
+   "read_only": 1
+  },
+  {
+   "fieldname": "terms",
+   "fieldtype": "Data",
+   "label": "Terms",
+   "read_only": 1
+  },
+  {
+   "fieldname": "proposal_name",
+   "fieldtype": "Data",
+   "label": "Proposal",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payment_stage",
+   "fieldtype": "Data",
+   "label": "Payment Stage",
+   "description": "Deposit, progress or balance payment of the proposal",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sales_rep",
+   "fieldtype": "Data",
+   "label": "Sales Rep",
+   "read_only": 1
+  },
+  {
+   "fieldname": "class",
+   "fieldtype": "Data",
+   "label": "Class",
+   "read_only": 1
+  },
+  {
+   "fieldname": "po_number",
+   "fieldtype": "Data",
+   "label": "PO Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "totals_section",
+   "fieldtype": "Section Break",
+   "label": "Totals"
+  },
+  {
+   "fieldname": "subtotal",
+   "fieldtype": "Currency",
+   "label": "Subtotal",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tax_rate",
+   "fieldtype": "Float",
+   "label": "Tax Rate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tax",
+   "fieldtype": "Currency",
+   "label": "Tax",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "grand_total",
+   "fieldtype": "Currency",
+   "label": "Grand Total",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "paid",
+   "fieldtype": "Currency",
+   "label": "Paid",
+   "read_only": 1
+  },
+  {
+   "fieldname": "outstanding",
+   "fieldtype": "Currency",
+   "label": "Outstanding",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "lines_section",
+   "fieldtype": "Section Break",
+   "label": "Lines"
+  },
+  {
+   "fieldname": "lines",
+   "fieldtype": "Table",
+   "label": "Lines",
+   "options": "CI Legacy Invoice Line",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payments_section",
+   "fieldtype": "Section Break",
+   "label": "Payments Applied"
+  },
+  {
+   "fieldname": "payments",
+   "fieldtype": "Table",
+   "label": "Payments",
+   "options": "CI Legacy Invoice Payment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "addresses_section",
+   "fieldtype": "Section Break",
+   "label": "Addresses and Notes",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "bill_to",
+   "fieldtype": "Small Text",
+   "label": "Bill To",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ship_to",
+   "fieldtype": "Small Text",
+   "label": "Ship To",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notes_printed",
+   "fieldtype": "Small Text",
+   "label": "Notes (printed)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notes_internal",
+   "fieldtype": "Small Text",
+   "label": "Notes (internal)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ci_source_system",
+   "fieldtype": "Data",
+   "label": "Source System",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "ci_source_id",
+   "fieldtype": "Data",
+   "label": "Source ID",
+   "hidden": 1,
+   "search_index": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-10 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cascade Integration",
+ "name": "CI Legacy Invoice",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "prompt",
+ "naming_rule": "Set by user",
+ "title_field": "customer",
+ "show_title_field_in_link": 0,
+ "search_fields": "customer,job_name,project",
+ "description": "Read-only copy of an iPoint invoice with its lines and payments. Does not post to the ledger."
+}

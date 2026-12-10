@@ -127,6 +127,16 @@ that has the Projects User role.
   (creates a submitted Timesheet with the phase as Activity Type), photos (private attachments,
   phone camera), and notes for the office or the next tech.
 
+## Importing the iPoint data
+
+`cascade_integration/ipoint/` imports the iPoint extract: labor phases, brands, item groups,
+suppliers, items, prices and packages, then customers, addresses, contacts, projects and the
+invoice history (as read-only **CI Legacy Invoice** records that do not post to the ledger).
+Make the upload with `python -m cascade_integration.ipoint.prepare <extract folder> ipoint_all.zip`,
+then attach it to a **CI Import Run** in the desk and run a dry run first. Re-running updates the
+records instead of copying them. The mapping, the decisions made and the open questions are in
+[docs/ipoint-mapping.md](docs/ipoint-mapping.md).
+
 ## Replacing the placeholder data with iPoint data
 
 The sample files in `cascade_integration/demo/sample_data/` are shaped like the import the real
