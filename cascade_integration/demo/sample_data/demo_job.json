@@ -1,6 +1,18 @@
 {
  "customer": "Henderson Residence (Demo)",
  "site": "Henderson Residence (Demo)",
+ "address": {
+  "address_line1": "100 Sample Lane (demo)",
+  "city": "Bellevue",
+  "state": "WA",
+  "pincode": "98004",
+  "country": "United States"
+ },
+ "contact": {
+  "first_name": "Pat",
+  "last_name": "Henderson (Demo)",
+  "phone": "555-0100"
+ },
  "tree": {
   "Main Floor": {
    "Kitchen": {},

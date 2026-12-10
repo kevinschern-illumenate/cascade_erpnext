@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="theme-color" content="#1f4e79">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<title>Cascade Field</title>
+	<link rel="stylesheet" href="/assets/cascade_integration/css/tech_app.css?v={{ asset_version }}">
+</head>
+<body>
+	<header class="bar">
+		<a href="#/" class="brand">Cascade Field</a>
+		<span class="who">{{ full_name }}</span>
+	</header>
+	<main id="app"><div class="loading">Loading…</div></main>
+	<div id="toast" class="toast" hidden></div>
+	<script>
+		window.CASCADE_CSRF = "{{ csrf_token }}";
+	</script>
+	<script src="/assets/cascade_integration/js/tech_app.js?v={{ asset_version }}"></script>
+</body>
+</html>

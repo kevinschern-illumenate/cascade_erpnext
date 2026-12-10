@@ -87,6 +87,21 @@ and unit tested without a site (`python -m unittest discover -s tests/unit`).
 6. **Job Tasks** tab on the quote and **Cascade > Job Task Hours** (hours by phase, skill, room).
 7. **Print** the Cascade Proposal by Room, then **Make Sales Order** to show the fields and tasks
    carry over. Submit it and use **Cascade > Create Job Tasks** to open the job's task board.
+8. **Field app** at `/tech` on a phone (or Project > Cascade > Open in Field App). To get a job
+   with some progress already, run `bench --site <site> execute cascade_integration.demo.load.win_quote`.
+
+## Technician field app (`/tech`)
+
+A mobile web page for technicians, served by the app (no separate install). Sign in with any user
+that has the Projects User role.
+
+* **Home:** my open tasks and the list of active jobs with progress and the current phase.
+* **Job dashboard:** site address (opens maps), client contact (tap to call), percent done, open
+  tasks, estimated and logged hours, and four tabs: Tasks (Open / Mine / All, filter by room),
+  Phases (progress and hours per phase), Rooms, and Equipment by room (no prices).
+* **Task:** start, needs review, complete, assign to me, checklist notes from the package, log time
+  (creates a submitted Timesheet with the phase as Activity Type), photos (private attachments,
+  phone camera), and notes for the office or the next tech.
 
 ## Replacing the placeholder data with iPoint data
 

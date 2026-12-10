@@ -42,8 +42,17 @@ expensive after go-live, so they are the things to get Cascade's reaction on.
     phase, room or skill. Tasks are not yet grouped under phase parent tasks, and have no dependencies.
 15. **Tasks of a dropped package stay behind** when the Sales Order is made; tasks added by hand on
     the quote come along. Re-running Create Job Tasks only adds tasks not created yet.
+16. **Field app is a plain web page at `/tech`**, not a separate mobile app or Frappe UI build.
+    It needs a connection (no offline mode yet) and uses stock Project, Task, Timesheet, comments
+    and file attachments, so everything a tech does shows up in the desk.
+17. **Technicians see no prices.** Equipment lists show item, model and quantity only.
+18. **Time is logged to Timesheets** against the project and task, with the phase as Activity Type
+    so cost per phase is available later. Entries stack after the tech's last entry to avoid overlaps.
+19. **Photos are private Task attachments**; notes are Task comments.
 
 ## Questions to ask during the demo
+* Do technicians need offline use (basements, new builds without internet)?
+* Clock in/out per job, or log hours per task as in the demo? Who approves timesheets?
 
 * How does Cascade price labor today: per phase, per system, one blended rate? Do clients see
   labor per room, per system, or one labor total?

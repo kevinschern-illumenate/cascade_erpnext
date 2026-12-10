@@ -93,6 +93,28 @@ class TestQuoteFlow(IntegrationTestCase):
 		self.assertTrue(frappe.db.exists("Kanban Board", result["board"]))
 		self.assertEqual(create_job_tasks(so.name)["created"], 0)  # running again adds nothing
 
+		# The technician app on the same job
+		from cascade_integration.api import tech
+
+		dash = tech.project_dashboard(result["project"])
+		self.assertEqual(dash["totals"]["tasks"], len(tasks))
+		self.assertTrue(dash["phases"] and dash["equipment"])
+		item_keys = {k for room in dash["equipment"] for i in room["items"] for k in i}
+		self.assertFalse(
+			item_keys & {"rate", "amount", "price_list_rate", "ci_unit_cost"}
+		)  # no prices in the field
+		first = dash["phases"][0]["tasks_list"][0]["name"]
+		tech.assign_to_me(first)
+		self.assertIn(first, [t["name"] for t in tech.home()["my_tasks"]])
+		tech.log_time(first, 0.5, "pulled wire")
+		tech.log_time(first, 0.25)  # back to back logs must not overlap
+		tech.add_note(first, "All labeled")
+		tech.set_status(first, "Completed")
+		detail = tech.task_detail(first)
+		self.assertEqual(detail["status"], "Completed")
+		self.assertAlmostEqual(detail["actual"], 0.75, 2)
+		self.assertEqual(detail["comments"][0]["text"], "All labeled")
+
 	def test_nested_package_cycle_is_refused(self):
 		pkg = frappe.get_doc("CI Package", "TV Location")
 		pkg.append("components", {"component_type": "Package", "package": "Media Room", "qty": 1})

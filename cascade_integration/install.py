@@ -40,6 +40,7 @@ def after_install():
 
 def after_migrate():
 	setup_custom_fields()
+	seed_masters()
 
 
 def seed_masters():

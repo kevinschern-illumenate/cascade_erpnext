@@ -15,11 +15,21 @@ add_to_apps_screen = [
 		"logo": "/assets/erpnext/images/erpnext-logo.svg",
 		"title": "Cascade",
 		"route": "/app/ci-package",
-	}
+	},
+	{
+		"name": "cascade_field",
+		"logo": "/assets/erpnext/images/erpnext-logo.svg",
+		"title": "Cascade Field",
+		"route": "/tech",
+	},
 ]
 
 # Desk scripts
-doctype_js = {"Quotation": "public/js/quotation.js", "Sales Order": "public/js/sales_order.js"}
+doctype_js = {
+	"Quotation": "public/js/quotation.js",
+	"Sales Order": "public/js/sales_order.js",
+	"Project": "public/js/project.js",
+}
 
 # Install and migrate
 after_install = "cascade_integration.install.after_install"

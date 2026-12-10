@@ -167,10 +167,51 @@ def _customer(name):
 	)
 
 
+def _demo_address(customer, data):
+	if not data:
+		return None
+	existing = frappe.db.get_value(
+		"Dynamic Link", {"link_doctype": "Customer", "link_name": customer, "parenttype": "Address"}, "parent"
+	)
+	if existing:
+		return existing
+	address = frappe.get_doc(
+		{
+			"doctype": "Address",
+			"address_title": customer,
+			"address_type": "Shipping",
+			"is_primary_address": 1,
+			"is_shipping_address": 1,
+			**data,
+			"links": [{"link_doctype": "Customer", "link_name": customer}],
+		}
+	).insert(ignore_permissions=True)
+	frappe.db.set_value("Customer", customer, "customer_primary_address", address.name)
+	return address.name
+
+
+def _demo_contact(customer, data):
+	if not data or frappe.db.get_value("Customer", customer, "customer_primary_contact"):
+		return
+	contact = frappe.get_doc(
+		{
+			"doctype": "Contact",
+			"first_name": data["first_name"],
+			"last_name": data.get("last_name"),
+			"is_primary_contact": 1,
+			"phone_nos": [{"phone": data["phone"], "is_primary_mobile_no": 1}],
+			"links": [{"link_doctype": "Customer", "link_name": customer}],
+		}
+	).insert(ignore_permissions=True)
+	frappe.db.set_value("Customer", customer, "customer_primary_contact", contact.name)
+
+
 def _demo_job(company):
 	job = _json("demo_job.json")
 	customer = _customer(job["customer"])
-	site = create_tree(job["site"], customer, job["tree"])
+	address = _demo_address(customer, job.get("address"))
+	_demo_contact(customer, job.get("contact"))
+	site = create_tree(job["site"], customer, job["tree"], address=address)
 	rooms = {
 		r.location_name: r.name
 		for r in frappe.get_all(
@@ -226,8 +267,39 @@ def win_quote(quotation: str | None = None):
 	so.insert()
 	so.submit()
 	result = create_job_tasks(so.name)
+	demo_progress(result["project"])
 	frappe.db.commit()
 	print(
 		f"Sales Order {so.name}, Project {result['project']}, {result['created']} tasks, board '{result['board']}'"
 	)
 	return result
+
+
+def demo_progress(project: str, user: str | None = None):
+	"""Make the demo job look mid-way: pre-wire done in most rooms, some trim under way,
+	and the Great Room's open tasks assigned to ``user`` (default: whoever runs this)."""
+	from frappe.desk.form.assign_to import add
+
+	user = user or frappe.session.user
+	tasks = frappe.get_all(
+		"Task", filters={"project": project}, fields=["name", "ci_phase", "ci_location", "status"]
+	)
+	for t in tasks:
+		room = (t.ci_location or "").rsplit(" / ", 1)[-1]
+		status = None
+		if t.ci_phase == "Pre-wire" and room not in ("Media Room", "Back Patio"):
+			status = "Completed"
+		elif t.ci_phase == "Trim" and room in ("Kitchen", "Great Room"):
+			status = "Working"
+		if status:
+			frappe.db.set_value(
+				"Task",
+				t.name,
+				{"status": status, "progress": 100 if status == "Completed" else 0},
+				update_modified=False,
+			)
+		if room == "Great Room" and status != "Completed":
+			add({"doctype": "Task", "name": t.name, "assign_to": [user]})
+	project_doc = frappe.get_doc("Project", project)
+	project_doc.update_percent_complete()
+	project_doc.db_update()
