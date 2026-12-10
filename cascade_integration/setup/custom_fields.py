@@ -288,10 +288,42 @@ def get_custom_fields() -> dict[str, list[dict]]:
 	return {
 		"Item": ITEM_FIELDS,
 		"Quotation Item": _line_fields("item_name"),
-		"Sales Order Item": _line_fields("item_name"),
 		"Quotation": _parent_fields("customer_name", "total") + _task_tab("supplier_quotation"),
 		"Sales Order": _parent_fields("customer_name", None) + _task_tab("proforma_html"),
-		"Task": TASK_FIELDS,
+		"Sales Order Item": [
+			*_line_fields("item_name"),
+			{
+				"fieldname": "ci_change_order",
+				"fieldtype": "Link",
+				"label": "Change Order",
+				"options": "CI Change Order",
+				"insert_after": "ci_package_instance",
+				"read_only": 1,
+				"allow_on_submit": 1,
+			},
+		],
+		"Task": [
+			*TASK_FIELDS,
+			{
+				"fieldname": "ci_change_order",
+				"fieldtype": "Link",
+				"label": "Change Order",
+				"options": "CI Change Order",
+				"insert_after": "ci_quantity",
+				"read_only": 1,
+			},
+		],
+		"Sales Invoice": [
+			{
+				"fieldname": "ci_pay_application",
+				"fieldtype": "Link",
+				"label": "Pay Application",
+				"options": "CI Pay Application",
+				"insert_after": "project",
+				"read_only": 1,
+				"no_copy": 1,
+			},
+		],
 		"Project": [
 			{
 				"fieldname": "ci_site",

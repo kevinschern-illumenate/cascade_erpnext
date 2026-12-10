@@ -246,7 +246,7 @@ def _demo_job(company):
 	return quote.name
 
 
-def win_quote(quotation: str | None = None):
+def win_quote(quotation: str | None = None, commit: bool = True):
 	"""Demo shortcut: submit the demo quote, make and submit its Sales Order, create the job tasks.
 
 	bench --site <site> execute cascade_integration.demo.load.win_quote
@@ -256,7 +256,7 @@ def win_quote(quotation: str | None = None):
 
 	from cascade_integration.api.job import create_job_tasks
 
-	quotation = quotation or run()
+	quotation = quotation or run(commit=commit)
 	quote = frappe.get_doc("Quotation", quotation)
 	if quote.docstatus == 0:
 		quote.submit()
@@ -268,7 +268,9 @@ def win_quote(quotation: str | None = None):
 	so.submit()
 	result = create_job_tasks(so.name)
 	demo_progress(result["project"])
-	frappe.db.commit()
+	result["sales_order"] = so.name
+	if commit:
+		frappe.db.commit()
 	print(
 		f"Sales Order {so.name}, Project {result['project']}, {result['created']} tasks, board '{result['board']}'"
 	)

@@ -25,6 +25,8 @@ add_to_apps_screen = [
 ]
 
 # Desk scripts
+app_include_js = "/assets/cascade_integration/js/cascade_desk.js"
+
 doctype_js = {
 	"Quotation": "public/js/quotation.js",
 	"Sales Order": "public/js/sales_order.js",
@@ -46,6 +48,11 @@ doc_events = {
 }
 
 # Jinja helpers for the proposal print format
+override_doctype_dashboards = {
+	"Project": "cascade_integration.api.billing.project_dashboard",
+	"Sales Order": "cascade_integration.api.billing.sales_order_dashboard",
+}
+
 jinja = {
 	"methods": [
 		"cascade_integration.api.quotation.group_by_location",

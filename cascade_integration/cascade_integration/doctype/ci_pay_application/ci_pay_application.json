@@ -1,0 +1,406 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "PAY-.#####",
+ "creation": "2026-12-10 00:00:00.000000",
+ "default_print_format": "Cascade Pay Application",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sales_order",
+  "project",
+  "customer",
+  "customer_name",
+  "column_break_1",
+  "application_no",
+  "application_date",
+  "period_to",
+  "retainage_pct",
+  "release_retainage",
+  "currency",
+  "company",
+  "section_lines",
+  "lines",
+  "section_summary",
+  "original_contract_sum",
+  "net_change_orders",
+  "contract_sum_to_date",
+  "total_completed_stored",
+  "retainage_completed",
+  "retainage_stored",
+  "total_retainage",
+  "column_break_2",
+  "total_earned_less_retainage",
+  "less_previous_certificates",
+  "current_payment_due",
+  "balance_to_finish",
+  "section_co",
+  "co_additions_previous",
+  "co_deductions_previous",
+  "column_break_3",
+  "co_additions_this",
+  "co_deductions_this",
+  "section_accounting",
+  "gross_this_period",
+  "retainage_this_period",
+  "column_break_4",
+  "sales_invoice",
+  "retainage_entry",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Sales Order",
+   "options": "Sales Order",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "sales_order.project",
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fetch_from": "sales_order.customer",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "sales_order.customer_name",
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Customer Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "application_no",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Application No.",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "application_date",
+   "fieldtype": "Date",
+   "label": "Application Date",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "period_to",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Period To",
+   "reqd": 1
+  },
+  {
+   "default": "10",
+   "description": "Held on completed work and stored materials.",
+   "fieldname": "retainage_pct",
+   "fieldtype": "Percent",
+   "label": "Retainage %"
+  },
+  {
+   "description": "Final or closeout application: bill all retainage held.",
+   "fieldname": "release_retainage",
+   "fieldtype": "Check",
+   "label": "Release Retainage"
+  },
+  {
+   "fetch_from": "sales_order.currency",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Currency",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "sales_order.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_lines",
+   "fieldtype": "Section Break",
+   "label": "Continuation Sheet (Schedule of Values)"
+  },
+  {
+   "fieldname": "lines",
+   "fieldtype": "Table",
+   "label": "Lines",
+   "options": "CI Pay Application Line"
+  },
+  {
+   "fieldname": "section_summary",
+   "fieldtype": "Section Break",
+   "label": "Application for Payment"
+  },
+  {
+   "fieldname": "original_contract_sum",
+   "fieldtype": "Currency",
+   "label": "1. Original Contract Sum",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "net_change_orders",
+   "fieldtype": "Currency",
+   "label": "2. Net Change by Change Orders",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contract_sum_to_date",
+   "fieldtype": "Currency",
+   "label": "3. Contract Sum to Date",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_completed_stored",
+   "fieldtype": "Currency",
+   "label": "4. Total Completed and Stored to Date",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "retainage_completed",
+   "fieldtype": "Currency",
+   "label": "5a. Retainage on Completed Work",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "retainage_stored",
+   "fieldtype": "Currency",
+   "label": "5b. Retainage on Stored Material",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_retainage",
+   "fieldtype": "Currency",
+   "label": "5. Total Retainage",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_earned_less_retainage",
+   "fieldtype": "Currency",
+   "label": "6. Total Earned Less Retainage",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "less_previous_certificates",
+   "fieldtype": "Currency",
+   "label": "7. Less Previous Certificates for Payment",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "current_payment_due",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "8. Current Payment Due",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "balance_to_finish",
+   "fieldtype": "Currency",
+   "label": "9. Balance to Finish, Including Retainage",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_co",
+   "fieldtype": "Section Break",
+   "label": "Change Order Summary"
+  },
+  {
+   "fieldname": "co_additions_previous",
+   "fieldtype": "Currency",
+   "label": "Additions Approved in Previous Applications",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "co_deductions_previous",
+   "fieldtype": "Currency",
+   "label": "Deductions Approved in Previous Applications",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "co_additions_this",
+   "fieldtype": "Currency",
+   "label": "Additions Approved This Period",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "co_deductions_this",
+   "fieldtype": "Currency",
+   "label": "Deductions Approved This Period",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_accounting",
+   "fieldtype": "Section Break",
+   "label": "Accounting"
+  },
+  {
+   "fieldname": "gross_this_period",
+   "fieldtype": "Currency",
+   "label": "Billed This Period (Gross)",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "retainage_this_period",
+   "fieldtype": "Currency",
+   "label": "Retainage Change This Period",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "no_copy": 1,
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "retainage_entry",
+   "fieldtype": "Link",
+   "label": "Retainage Journal Entry",
+   "no_copy": 1,
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "CI Pay Application",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-10 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cascade Integration",
+ "name": "CI Pay Application",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager"
+  },
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Projects Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "sales_order,customer",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -49,8 +49,35 @@ expensive after go-live, so they are the things to get Cascade's reaction on.
 18. **Time is logged to Timesheets** against the project and task, with the phase as Activity Type
     so cost per phase is available later. Entries stack after the tech's last entry to avoid overlaps.
 19. **Photos are private Task attachments**; notes are Task comments.
+20. **A change order is its own document that amends the Sales Order** through ERPNext's Update
+    Items, not a new Quotation or an amended order. Approval is recorded in the desk (name, date,
+    signature pad); client portal approval comes later. Approved change orders cannot be cancelled:
+    a reversing change order is made instead, so the paper trail stays.
+21. **Removing lines works on order rows or whole packages**, and only for quantities not yet
+    delivered. A removed package's open tasks are cancelled; completed ones stay.
+22. **Internal-error changes** add their lines at zero price, so the cost still shows on the job but
+    the contract does not change.
+23. **Schedule of values by system, with equipment and labor on separate lines**, plus one line
+    per approved, billable change order. Original lines are the order today minus every change
+    order, so change orders never move money between lines.
+24. **Percent complete is suggested, not forced**: labor from completed task hours, equipment from
+    delivered quantities, change order lines from their own tasks. The office edits any line.
+    Stored materials are entered by hand.
+25. **One pay application per period, built on the last submitted one.** Only one draft at a time.
+26. **Accounting:** the invoice is for the gross amount earned this period (a Progress Billing
+    service item, one line per schedule line), and a Journal Entry moves this period's retainage to a
+    Retainage Receivable account. The invoice's outstanding amount then equals the current payment
+    due. No sales tax is added to progress invoices yet, and the invoice is linked to the project, not
+    to the order's rows, so the order's "% billed" does not move.
 
 ## Questions to ask during the demo
+* Which jobs get AIA pay applications (commercial only?), and which use milestone billing?
+  Retainage percent, and is it reduced at 50% complete?
+* Should the schedule of values be by system, by phase, by floor or building, or per the GC's
+  format? Equipment and labor separate or together?
+* Who approves change orders on Cascade's side before the client sees them, and is there a dollar
+  limit a project manager can approve alone?
+* How is sales tax handled on progress invoices today, and on labor versus equipment?
 * Do technicians need offline use (basements, new builds without internet)?
 * Clock in/out per job, or log hours per task as in the demo? Who approves timesheets?
 

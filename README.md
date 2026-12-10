@@ -18,6 +18,9 @@ part) so Cascade can react to it. Data is placeholder until the iPoint export is
 | Quoting | On a Quotation, set the **Job Site**, then **Cascade > Add Package** picks a room and a package, previews the lines, and writes real quote lines: materials, then one labor line per phase, all sharing a package instance ID. **Copy Room** copies a room's lines to other rooms. **Remove Package** removes one added package. **Totals by Room / System / Phase** shows sell, cost, margin and labor hours. Every line has location, system, phase, package, unit cost and margin; the quote has total cost, margin and labor hours. |
 | Job tasks | Items carry **default tasks** (task, phase, hours per unit, skill, checklist notes) and packages carry **tasks** (component labor rows and package task rows). Adding a package fills the quote's **Job Tasks** tab with every task for that room, with estimated hours. The task hours are the labor hours, so the labor lines and the task list always agree. The Sales Order brings over the tasks of the packages the client kept, and **Cascade > Create Job Tasks** on the submitted order makes a Project, one Task per row (room, phase, skill, item or package, hours, checklist) and a Trello-style **Job Task Board** (Open, Working, Pending Review, Completed, groupable by phase, room or skill). |
 | Proposal print | **Cascade Proposal by Room** print format: each room with its equipment grouped by system, its labor, its alternatives, and a room subtotal. |
+| Change orders | **CI Change Order** on a submitted Sales Order (Sales Order or Project > Cascade > New Change Order): add packages or items (with their tasks), remove order lines or a whole package, reason (Client Request, Site Condition, Internal Error), billable or not, price, cost, margin and labor hours of the change, and the contract before and after. Status goes Draft, Sent, Approved or Rejected. **Record Client Approval** takes the client's name and signature and submits it, which updates the Sales Order through ERPNext's Update Items, adds its tasks to the project, and cancels the open tasks of a removed package. Internal-error changes go on the order at no charge; their cost still counts. Prints as **Cascade Change Order** with a signature block. |
+| Progress billing | **CI Pay Application** (AIA G702 / G703 style) on a submitted Sales Order: a schedule of values by system (equipment and labor lines) plus one line per approved change order, From Previous, This Period, Materials Stored, % complete, balance to finish and retainage per line, and the G702 summary (original contract, net change orders, contract to date, completed and stored, retainage, previous certificates, current payment due). **Fill from Job Progress** sets % complete from completed task hours and delivered equipment. Submitting makes the Sales Invoice for the gross amount and a Journal Entry moving the retainage to a **Retainage Receivable** account; **Release Retainage** on the final application bills it. Prints as **Cascade Pay Application** (application page and continuation sheet). |
+| Project links | Change orders, pay applications, Sales Invoices (and timesheets, purchases and stock issues, as stock) all carry the Project. **Cascade > Job Financials** on the Project or Sales Order shows original and revised contract, approved and pending change orders, billed, received, retainage held, left to bill, estimated cost and margin, cost to date, and estimated against logged hours. The Project and Sales Order Connections tabs list the change orders and pay applications. |
 | Demo data | 40 placeholder items (33 products, 7 labor items), 10 packages (including the plan's worked ceiling speaker example, Good / Better / Best tiers, an alternate group, an optional component and a nested Media Room package) and a demo house with a 13-package quote. |
 
 Lines are ordinary Quotation Items, so stock reports, printing, "Make Sales Order" and the rest of
@@ -89,6 +92,11 @@ and unit tested without a site (`python -m unittest discover -s tests/unit`).
    carry over. Submit it and use **Cascade > Create Job Tasks** to open the job's task board.
 8. **Field app** at `/tech` on a phone (or Project > Cascade > Open in Field App). To get a job
    with some progress already, run `bench --site <site> execute cascade_integration.demo.load.win_quote`.
+9. **Change orders and billing**: run `bench --site <site> execute cascade_integration.demo.billing.run`
+   after `win_quote`. It makes three approved change orders (patio speakers and camera added, one
+   access point deleted, and a no-charge internal-error cable run), pay application 1 (submitted,
+   with an invoice and retainage) and pay application 2 (draft). Open the Sales Order's Connections,
+   the change orders, the pay applications and their print, and **Cascade > Job Financials**.
 
 ## Technician field app (`/tech`)
 
@@ -125,8 +133,9 @@ Quote builder Desk page (tree on the left, lines in the middle), margin approval
 Better / Best whole-package swaps and tickable add-ons on the proposal, branded web proposal with
 e-signature and deposit, distributor price feeds, wire spool rounding at purchase, amplifier
 sizing from channels, labor cost from Activity Cost per employee, task dependencies and phase
-project templates, dispatch, technician app, change orders, progress billing, job cost and WIP, service and the plan
-designer.
+project templates, dispatch, offline field app, client portal approval for change orders and pay applications, milestone
+billing button for residential jobs, sales tax on progress invoices, job cost and WIP reports, service
+and the plan designer.
 
 ## Development
 
