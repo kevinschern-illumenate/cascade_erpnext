@@ -46,10 +46,23 @@ def _package_dict(doc) -> dict:
 				"optional": r.optional,
 				"alternate_group": r.alternate_group,
 				"notes": r.notes,
+				"task": r.task,
+				"skill": r.skill,
+				"task_notes": r.task_notes,
 			}
 			for r in doc.components
 		],
-		"labor": [{"phase": r.phase, "hours": r.hours, "basis": r.basis} for r in doc.labor],
+		"labor": [
+			{
+				"phase": r.phase,
+				"hours": r.hours,
+				"basis": r.basis,
+				"description": r.description,
+				"skill": r.skill,
+				"notes": r.notes,
+			}
+			for r in doc.labor
+		],
 	}
 
 
@@ -93,19 +106,28 @@ def _item_info(item_codes: set[str]) -> dict[str, dict]:
 	labor = frappe.get_all(
 		"CI Item Labor",
 		filters={"parent": ["in", list(item_codes)], "parenttype": "Item"},
-		fields=["parent", "phase", "hours"],
+		fields=["parent", "task", "phase", "hours", "skill", "notes"],
+		order_by="idx",
 	)
 	for r in rows:
 		info[r.name] = {
 			"whole_number": r.stock_uom in whole,
 			"system": r.ci_system,
-			"labor": {},
+			"labor": [],
 			"item_name": r.item_name,
 			"uom": r.stock_uom,
 			"description": r.description,
 		}
 	for row in labor:
-		info[row.parent]["labor"][row.phase] = flt(row.hours)
+		info[row.parent]["labor"].append(
+			{
+				"task": row.task,
+				"phase": row.phase,
+				"hours": flt(row.hours),
+				"skill": row.skill,
+				"notes": row.notes,
+			}
+		)
 	return info
 
 
@@ -267,7 +289,26 @@ def _expand(package: str, units, zones, run_length_ft, include_optional, price_l
 		)
 	except PackageError as e:
 		frappe.throw(str(e))
-	return doc, priced_lines(expansion, items, price_list, doc.package_name, doc.system)
+	return doc, priced_lines(expansion, items, price_list, doc.package_name, doc.system), task_rows(expansion)
+
+
+def task_rows(expansion: Expansion) -> list[dict]:
+	"""The job tasks of one expansion, in phase order, as plain dicts."""
+	order = {name: cint(p.sort_order) for name, p in _phases().items()}
+	tasks = sorted(expansion.tasks, key=lambda t: order.get(t.phase, 999))
+	return [
+		{
+			"task": t.title,
+			"phase": t.phase,
+			"hours": flt(t.hours, 2),
+			"skill": t.skill,
+			"notes": t.notes,
+			"package": t.source_package,
+			"item_code": t.item_code,
+			"quantity": flt(t.quantity, 3) if t.quantity else None,
+		}
+		for t in tasks
+	]
 
 
 # ---------------------------------------------------------------------------
@@ -277,9 +318,9 @@ def _expand(package: str, units, zones, run_length_ft, include_optional, price_l
 @frappe.whitelist()
 def preview_package(package: str, units=1, zones=1, run_length_ft=None, include_optional=0, price_list=None):
 	price_list = _selling_price_list(price_list)
-	_doc, lines = _expand(package, units, zones, run_length_ft, include_optional, price_list)
+	_doc, lines, tasks = _expand(package, units, zones, run_length_ft, include_optional, price_list)
 	currency = frappe.db.get_value("Price List", price_list, "currency") if price_list else None
-	return {"lines": lines, "currency": currency, **_totals(lines)}
+	return {"lines": lines, "tasks": tasks, "currency": currency, **_totals(lines)}
 
 
 def _draft_quotation(quotation: str):
@@ -323,10 +364,12 @@ def expand_into(
 	if location and not frappe.db.exists("CI Location", location):
 		frappe.throw(_("Location {0} was not found.").format(location))
 	price_list = _selling_price_list(doc.selling_price_list)
-	pkg, lines = _expand(package, units, zones, run_length_ft, include_optional, price_list)
+	pkg, lines, tasks = _expand(package, units, zones, run_length_ft, include_optional, price_list)
 	instance = frappe.generate_hash(length=10)
 	append_lines(doc, lines, location, pkg.name, instance)
-	return {"instance": instance, "lines": len(lines), **_totals(lines)}
+	for task in tasks:
+		doc.append("ci_tasks", {**task, "location": location, "package_instance": instance})
+	return {"instance": instance, "lines": len(lines), "tasks": len(tasks), **_totals(lines)}
 
 
 @frappe.whitelist(methods=["POST"])
@@ -352,8 +395,10 @@ def remove_package_instance(quotation: str, instance: str) -> int:
 	keep = [row for row in doc.items if row.ci_package_instance != instance]
 	removed = len(doc.items) - len(keep)
 	doc.set("items", keep)
-	for i, row in enumerate(doc.items, 1):
-		row.idx = i
+	doc.set("ci_tasks", [t for t in doc.get("ci_tasks") or [] if t.package_instance != instance])
+	for table in ("items", "ci_tasks"):
+		for i, row in enumerate(doc.get(table), 1):
+			row.idx = i
 	doc.save()
 	return removed
 
@@ -392,5 +437,13 @@ def copy_room(quotation: str, from_location: str, to_locations: str | list) -> i
 				)
 			doc.append("items", data)
 			count += 1
+		for task in [t for t in doc.get("ci_tasks") or [] if t.location == from_location]:
+			data = {k: v for k, v in task.as_dict().items() if k not in skip and k != "task_link"}
+			data["location"] = target
+			if task.package_instance:
+				data["package_instance"] = new_ids.setdefault(
+					task.package_instance, frappe.generate_hash(length=10)
+				)
+			doc.append("ci_tasks", data)
 	doc.save()
 	return count

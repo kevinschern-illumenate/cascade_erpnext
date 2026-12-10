@@ -6,13 +6,24 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+  "description",
   "phase",
   "hours",
   "basis",
-  "description"
+  "skill",
+  "notes"
  ],
  "fields": [
   {
+   "columns": 3,
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Task",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
    "fieldname": "phase",
    "fieldtype": "Link",
    "in_list_view": 1,
@@ -21,6 +32,7 @@
    "reqd": 1
   },
   {
+   "columns": 1,
    "fieldname": "hours",
    "fieldtype": "Float",
    "in_list_view": 1,
@@ -29,6 +41,7 @@
    "reqd": 1
   },
   {
+   "columns": 1,
    "default": "Per Package",
    "fieldname": "basis",
    "fieldtype": "Select",
@@ -37,10 +50,17 @@
    "options": "Per Package\nPer Zone\nFixed"
   },
   {
-   "fieldname": "description",
-   "fieldtype": "Data",
+   "columns": 2,
+   "fieldname": "skill",
+   "fieldtype": "Select",
    "in_list_view": 1,
-   "label": "Description"
+   "label": "Skill",
+   "options": "\nTechnician\nLead Technician\nProgrammer\nLicensed Electrician\nProject Manager"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Checklist / Notes"
   }
  ],
  "index_web_pages_for_search": 0,

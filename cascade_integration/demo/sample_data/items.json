@@ -10,7 +10,7 @@
   "is_stock_item": 0,
   "sell_rate": 115,
   "cost_rate": 48,
-  "default_labor": {}
+  "default_labor": []
  },
  {
   "item_code": "LAB-TRIM",
@@ -23,7 +23,7 @@
   "is_stock_item": 0,
   "sell_rate": 115,
   "cost_rate": 48,
-  "default_labor": {}
+  "default_labor": []
  },
  {
   "item_code": "LAB-INSTALL",
@@ -36,7 +36,7 @@
   "is_stock_item": 0,
   "sell_rate": 125,
   "cost_rate": 52,
-  "default_labor": {}
+  "default_labor": []
  },
  {
   "item_code": "LAB-PROGRAM",
@@ -49,7 +49,7 @@
   "is_stock_item": 0,
   "sell_rate": 150,
   "cost_rate": 65,
-  "default_labor": {}
+  "default_labor": []
  },
  {
   "item_code": "LAB-COMMISSION",
@@ -62,7 +62,7 @@
   "is_stock_item": 0,
   "sell_rate": 135,
   "cost_rate": 58,
-  "default_labor": {}
+  "default_labor": []
  },
  {
   "item_code": "LAB-PM",
@@ -75,7 +75,7 @@
   "is_stock_item": 0,
   "sell_rate": 110,
   "cost_rate": 55,
-  "default_labor": {}
+  "default_labor": []
  },
  {
   "item_code": "LAB-ELECTRICAL",
@@ -88,7 +88,7 @@
   "is_stock_item": 0,
   "sell_rate": 135,
   "cost_rate": 62,
-  "default_labor": {}
+  "default_labor": []
  },
  {
   "item_code": "DEMO-SPK-IC65",
@@ -101,9 +101,15 @@
   "is_stock_item": 1,
   "sell_rate": 420,
   "cost_rate": 210,
-  "default_labor": {
-   "Trim": 0.5
-  },
+  "default_labor": [
+   {
+    "task": "Install speakers and grilles",
+    "phase": "Trim",
+    "hours": 0.5,
+    "skill": "Technician",
+    "notes": "Check grille fit and paint match. Photo of each speaker location before closing."
+   }
+  ],
   "watts": 0
  },
  {
@@ -117,9 +123,15 @@
   "is_stock_item": 1,
   "sell_rate": 640,
   "cost_rate": 320,
-  "default_labor": {
-   "Trim": 0.5
-  }
+  "default_labor": [
+   {
+    "task": "Install speakers and grilles",
+    "phase": "Trim",
+    "hours": 0.5,
+    "skill": "Technician",
+    "notes": null
+   }
+  ]
  },
  {
   "item_code": "DEMO-SPK-IC65-ECO",
@@ -132,9 +144,15 @@
   "is_stock_item": 1,
   "sell_rate": 240,
   "cost_rate": 115,
-  "default_labor": {
-   "Trim": 0.5
-  }
+  "default_labor": [
+   {
+    "task": "Install speakers and grilles",
+    "phase": "Trim",
+    "hours": 0.5,
+    "skill": "Technician",
+    "notes": null
+   }
+  ]
  },
  {
   "item_code": "DEMO-SPK-IC65-PRO",
@@ -147,9 +165,15 @@
   "is_stock_item": 1,
   "sell_rate": 1150,
   "cost_rate": 575,
-  "default_labor": {
-   "Trim": 0.6
-  }
+  "default_labor": [
+   {
+    "task": "Install speakers and grilles",
+    "phase": "Trim",
+    "hours": 0.6,
+    "skill": "Technician",
+    "notes": null
+   }
+  ]
  },
  {
   "item_code": "DEMO-BRKT-PC65",
@@ -162,9 +186,15 @@
   "is_stock_item": 1,
   "sell_rate": 18,
   "cost_rate": 7.5,
-  "default_labor": {
-   "Pre-wire": 0.1
-  }
+  "default_labor": [
+   {
+    "task": "Set pre-construction brackets",
+    "phase": "Pre-wire",
+    "hours": 0.1,
+    "skill": "Technician",
+    "notes": null
+   }
+  ]
  },
  {
   "item_code": "DEMO-WIRE-164",
@@ -177,7 +207,7 @@
   "is_stock_item": 1,
   "sell_rate": 0.55,
   "cost_rate": 0.21,
-  "default_labor": {}
+  "default_labor": []
  },
  {
   "item_code": "DEMO-AMP-CH",
@@ -190,9 +220,15 @@
   "is_stock_item": 1,
   "sell_rate": 160,
   "cost_rate": 80,
-  "default_labor": {
-   "Install": 0.1
-  },
+  "default_labor": [
+   {
+    "task": "Land speaker wire on amplifier",
+    "phase": "Install",
+    "hours": 0.1,
+    "skill": "Technician",
+    "notes": null
+   }
+  ],
   "notes_text": "Placeholder for amplifier sizing. Real amps are picked from the channel count."
  },
  {
@@ -206,10 +242,22 @@
   "is_stock_item": 1,
   "sell_rate": 2400,
   "cost_rate": 1250,
-  "default_labor": {
-   "Install": 1.0,
-   "Programming": 1.0
-  },
+  "default_labor": [
+   {
+    "task": "Rack and wire amplifier",
+    "phase": "Install",
+    "hours": 1.0,
+    "skill": "Technician",
+    "notes": null
+   },
+   {
+    "task": "Configure amplifier zones and streaming",
+    "phase": "Programming",
+    "hours": 1.0,
+    "skill": "Programmer",
+    "notes": null
+   }
+  ],
   "rack_units": 2,
   "watts": 600,
   "btu_h": 410
@@ -225,10 +273,22 @@
   "is_stock_item": 1,
   "sell_rate": 2200,
   "cost_rate": 1300,
-  "default_labor": {
-   "Install": 1.0,
-   "Programming": 1.5
-  },
+  "default_labor": [
+   {
+    "task": "Install and wire AV receiver",
+    "phase": "Install",
+    "hours": 1.0,
+    "skill": "Technician",
+    "notes": null
+   },
+   {
+    "task": "Set up AV receiver and room calibration",
+    "phase": "Programming",
+    "hours": 1.5,
+    "skill": "Programmer",
+    "notes": null
+   }
+  ],
   "watts": 500,
   "btu_h": 600
  },
@@ -243,9 +303,15 @@
   "is_stock_item": 1,
   "sell_rate": 289,
   "cost_rate": 140,
-  "default_labor": {
-   "Install": 0.75
-  }
+  "default_labor": [
+   {
+    "task": "Hang TV mount and TV",
+    "phase": "Install",
+    "hours": 0.75,
+    "skill": "Technician",
+    "notes": null
+   }
+  ]
  },
  {
   "item_code": "DEMO-HDMI-IP",
@@ -258,10 +324,22 @@
   "is_stock_item": 1,
   "sell_rate": 780,
   "cost_rate": 420,
-  "default_labor": {
-   "Install": 0.5,
-   "Programming": 0.25
-  },
+  "default_labor": [
+   {
+    "task": "Install HDMI over IP endpoints",
+    "phase": "Install",
+    "hours": 0.5,
+    "skill": "Technician",
+    "notes": null
+   },
+   {
+    "task": "Add video endpoints to the matrix",
+    "phase": "Programming",
+    "hours": 0.25,
+    "skill": "Programmer",
+    "notes": null
+   }
+  ],
   "poe_watts": 13
  },
  {
@@ -275,9 +353,15 @@
   "is_stock_item": 1,
   "sell_rate": 65,
   "cost_rate": 28,
-  "default_labor": {
-   "Pre-wire": 0.35
-  }
+  "default_labor": [
+   {
+    "task": "Set recessed TV box",
+    "phase": "Pre-wire",
+    "hours": 0.35,
+    "skill": "Technician",
+    "notes": null
+   }
+  ]
  },
  {
   "item_code": "DEMO-SOUNDBAR",
@@ -290,9 +374,15 @@
   "is_stock_item": 1,
   "sell_rate": 899,
   "cost_rate": 520,
-  "default_labor": {
-   "Install": 0.5
-  }
+  "default_labor": [
+   {
+    "task": "Mount soundbar",
+    "phase": "Install",
+    "hours": 0.5,
+    "skill": "Technician",
+    "notes": null
+   }
+  ]
  },
  {
   "item_code": "DEMO-WAP-6E",
@@ -305,10 +395,22 @@
   "is_stock_item": 1,
   "sell_rate": 329,
   "cost_rate": 189,
-  "default_labor": {
-   "Trim": 0.25,
-   "Programming": 0.25
-  },
+  "default_labor": [
+   {
+    "task": "Mount access point",
+    "phase": "Trim",
+    "hours": 0.25,
+    "skill": "Technician",
+    "notes": "Run a site survey after adoption and save the heat map to the job."
+   },
+   {
+    "task": "Adopt access point and set SSIDs",
+    "phase": "Programming",
+    "hours": 0.25,
+    "skill": "Programmer",
+    "notes": null
+   }
+  ],
   "poe_watts": 22
  },
  {
@@ -322,7 +424,7 @@
   "is_stock_item": 1,
   "sell_rate": 0.42,
   "cost_rate": 0.16,
-  "default_labor": {}
+  "default_labor": []
  },
  {
   "item_code": "DEMO-KEYSTONE",
@@ -335,7 +437,7 @@
   "is_stock_item": 1,
   "sell_rate": 9,
   "cost_rate": 3.2,
-  "default_labor": {}
+  "default_labor": []
  },
  {
   "item_code": "DEMO-PLATE-1",
@@ -348,7 +450,7 @@
   "is_stock_item": 1,
   "sell_rate": 6,
   "cost_rate": 1.9,
-  "default_labor": {}
+  "default_labor": []
  },
  {
   "item_code": "DEMO-RACK-12U",
@@ -361,9 +463,15 @@
   "is_stock_item": 1,
   "sell_rate": 540,
   "cost_rate": 290,
-  "default_labor": {
-   "Install": 1.0
-  },
+  "default_labor": [
+   {
+    "task": "Hang and ground rack",
+    "phase": "Install",
+    "hours": 1.0,
+    "skill": "Technician",
+    "notes": "Photo of the finished rack front and back. Label every patch cable."
+   }
+  ],
   "rack_units": 0,
   "weight_lbs": 48
  },
@@ -378,10 +486,22 @@
   "is_stock_item": 1,
   "sell_rate": 899,
   "cost_rate": 520,
-  "default_labor": {
-   "Install": 0.5,
-   "Programming": 0.75
-  },
+  "default_labor": [
+   {
+    "task": "Rack switch and patch",
+    "phase": "Install",
+    "hours": 0.5,
+    "skill": "Technician",
+    "notes": null
+   },
+   {
+    "task": "Configure switch VLANs and PoE",
+    "phase": "Programming",
+    "hours": 0.75,
+    "skill": "Programmer",
+    "notes": null
+   }
+  ],
   "rack_units": 1,
   "watts": 420,
   "btu_h": 1430
@@ -397,10 +517,22 @@
   "is_stock_item": 1,
   "sell_rate": 499,
   "cost_rate": 280,
-  "default_labor": {
-   "Install": 0.25,
-   "Programming": 0.75
-  },
+  "default_labor": [
+   {
+    "task": "Rack router",
+    "phase": "Install",
+    "hours": 0.25,
+    "skill": "Technician",
+    "notes": null
+   },
+   {
+    "task": "Configure router, WAN and remote access",
+    "phase": "Programming",
+    "hours": 0.75,
+    "skill": "Programmer",
+    "notes": null
+   }
+  ],
   "rack_units": 1,
   "watts": 30
  },
@@ -415,9 +547,15 @@
   "is_stock_item": 1,
   "sell_rate": 780,
   "cost_rate": 430,
-  "default_labor": {
-   "Install": 0.5
-  },
+  "default_labor": [
+   {
+    "task": "Rack UPS and connect shutdown",
+    "phase": "Install",
+    "hours": 0.5,
+    "skill": "Technician",
+    "notes": null
+   }
+  ],
   "rack_units": 2,
   "weight_lbs": 52
  },
@@ -432,9 +570,15 @@
   "is_stock_item": 1,
   "sell_rate": 120,
   "cost_rate": 48,
-  "default_labor": {
-   "Install": 0.75
-  },
+  "default_labor": [
+   {
+    "task": "Terminate patch panel",
+    "phase": "Install",
+    "hours": 0.75,
+    "skill": "Technician",
+    "notes": null
+   }
+  ],
   "rack_units": 1
  },
  {
@@ -448,10 +592,22 @@
   "is_stock_item": 1,
   "sell_rate": 429,
   "cost_rate": 240,
-  "default_labor": {
-   "Trim": 0.5,
-   "Programming": 0.25
-  },
+  "default_labor": [
+   {
+    "task": "Mount and aim camera",
+    "phase": "Trim",
+    "hours": 0.5,
+    "skill": "Technician",
+    "notes": "Photo of the camera view from the NVR. Confirm night image."
+   },
+   {
+    "task": "Add camera to NVR and set recording",
+    "phase": "Programming",
+    "hours": 0.25,
+    "skill": "Programmer",
+    "notes": null
+   }
+  ],
   "poe_watts": 9
  },
  {
@@ -465,9 +621,15 @@
   "is_stock_item": 1,
   "sell_rate": 45,
   "cost_rate": 18,
-  "default_labor": {
-   "Trim": 0.15
-  }
+  "default_labor": [
+   {
+    "task": "Mount camera junction box",
+    "phase": "Trim",
+    "hours": 0.15,
+    "skill": "Technician",
+    "notes": null
+   }
+  ]
  },
  {
   "item_code": "DEMO-NVR-8",
@@ -480,10 +642,22 @@
   "is_stock_item": 1,
   "sell_rate": 899,
   "cost_rate": 520,
-  "default_labor": {
-   "Install": 0.5,
-   "Programming": 1.0
-  },
+  "default_labor": [
+   {
+    "task": "Rack NVR",
+    "phase": "Install",
+    "hours": 0.5,
+    "skill": "Technician",
+    "notes": null
+   },
+   {
+    "task": "Set up NVR, users and remote viewing",
+    "phase": "Programming",
+    "hours": 1.0,
+    "skill": "Programmer",
+    "notes": null
+   }
+  ],
   "rack_units": 1
  },
  {
@@ -497,10 +671,22 @@
   "is_stock_item": 1,
   "sell_rate": 215,
   "cost_rate": 118,
-  "default_labor": {
-   "Trim": 0.4,
-   "Programming": 0.15
-  }
+  "default_labor": [
+   {
+    "task": "Install dimmers",
+    "phase": "Trim",
+    "hours": 0.4,
+    "skill": "Technician",
+    "notes": null
+   },
+   {
+    "task": "Address dimmers",
+    "phase": "Programming",
+    "hours": 0.15,
+    "skill": "Programmer",
+    "notes": null
+   }
+  ]
  },
  {
   "item_code": "DEMO-KPD-6",
@@ -513,10 +699,22 @@
   "is_stock_item": 1,
   "sell_rate": 289,
   "cost_rate": 160,
-  "default_labor": {
-   "Trim": 0.4,
-   "Programming": 0.25
-  }
+  "default_labor": [
+   {
+    "task": "Install keypad",
+    "phase": "Trim",
+    "hours": 0.4,
+    "skill": "Technician",
+    "notes": null
+   },
+   {
+    "task": "Engrave and program keypad",
+    "phase": "Programming",
+    "hours": 0.25,
+    "skill": "Programmer",
+    "notes": null
+   }
+  ]
  },
  {
   "item_code": "DEMO-PLATE-DEC2",
@@ -529,7 +727,7 @@
   "is_stock_item": 1,
   "sell_rate": 14,
   "cost_rate": 5,
-  "default_labor": {}
+  "default_labor": []
  },
  {
   "item_code": "DEMO-PROC",
@@ -542,10 +740,22 @@
   "is_stock_item": 1,
   "sell_rate": 1450,
   "cost_rate": 820,
-  "default_labor": {
-   "Install": 0.5,
-   "Programming": 3.0
-  },
+  "default_labor": [
+   {
+    "task": "Rack control processor",
+    "phase": "Install",
+    "hours": 0.5,
+    "skill": "Technician",
+    "notes": null
+   },
+   {
+    "task": "Program control system",
+    "phase": "Programming",
+    "hours": 3.0,
+    "skill": "Programmer",
+    "notes": null
+   }
+  ],
   "rack_units": 1
  },
  {
@@ -559,7 +769,7 @@
   "is_stock_item": 1,
   "sell_rate": 3.5,
   "cost_rate": 0.9,
-  "default_labor": {}
+  "default_labor": []
  },
  {
   "item_code": "DEMO-RCPT-DUP",
@@ -572,7 +782,7 @@
   "is_stock_item": 1,
   "sell_rate": 6.5,
   "cost_rate": 1.8,
-  "default_labor": {}
+  "default_labor": []
  },
  {
   "item_code": "DEMO-PLATE-DUP",
@@ -585,7 +795,7 @@
   "is_stock_item": 1,
   "sell_rate": 3,
   "cost_rate": 0.6,
-  "default_labor": {}
+  "default_labor": []
  },
  {
   "item_code": "DEMO-NM-122",
@@ -598,6 +808,6 @@
   "is_stock_item": 1,
   "sell_rate": 0.95,
   "cost_rate": 0.42,
-  "default_labor": {}
+  "default_labor": []
  }
 ]

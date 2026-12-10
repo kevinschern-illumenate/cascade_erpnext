@@ -58,5 +58,20 @@ window.cascade_lines_table = window.cascade_lines_table || function (data) {
 		<tbody>${rows}</tbody>
 		<tfoot><tr><th colspan="5">${__("Total (options excluded)")} · ${data.labor_hours} h ${__("labor")}</th>
 		<th class="text-right">${fmt(data.sell)}</th><th class="text-right">${fmt(data.cost)}</th>
-		<th>${data.margin_pct}%</th></tr></tfoot></table>`;
+		<th>${data.margin_pct}%</th></tr></tfoot></table>${window.cascade_tasks_table ? window.cascade_tasks_table(data.tasks) : cascade_pkg_tasks(data.tasks)}`;
 };
+
+function cascade_pkg_tasks(tasks) {
+	if (!tasks || !tasks.length) return "";
+	const rows = tasks
+		.map(
+			(t) => `<tr><td>${frappe.utils.escape_html(t.task)}${
+				t.notes ? `<div class="small text-muted">${frappe.utils.escape_html(t.notes)}</div>` : ""
+			}</td><td>${frappe.utils.escape_html(t.phase || "")}</td><td>${frappe.utils.escape_html(t.skill || "")}</td>
+			<td class="text-right">${t.hours} h</td></tr>`
+		)
+		.join("");
+	return `<h5 class="mt-3">${__("Job tasks")}</h5><table class="table table-sm table-bordered">
+	<thead><tr><th>${__("Task")}</th><th>${__("Phase")}</th><th>${__("Skill")}</th><th class="text-right">${__("Est. hours")}</th></tr></thead>
+	<tbody>${rows}</tbody></table>`;
+}

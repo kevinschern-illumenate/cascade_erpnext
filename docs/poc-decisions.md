@@ -33,6 +33,16 @@ expensive after go-live, so they are the things to get Cascade's reaction on.
 12. **No quote builder page yet.** Packages are added with a dialog on the normal Quotation form.
     The tree-and-lines builder page from the plan comes after Cascade reacts to the data model.
 
+13. **Tasks are the labor.** Every labor hour on a package is a task with a name, phase, skill and
+    checklist notes, so the quote's labor lines and the job's task list cannot disagree. The owner
+    edits tasks on the item (default tasks) or on the package.
+14. **One project Task per job task row**, titled "task (room)", using stock ERPNext Project and Task.
+    Hours are the task's expected time and its weight for percent complete. The board is a stock
+    Kanban board on Task by status, with cards showing phase, room, hours and skill, and grouping by
+    phase, room or skill. Tasks are not yet grouped under phase parent tasks, and have no dependencies.
+15. **Tasks of a dropped package stay behind** when the Sales Order is made; tasks added by hand on
+    the quote come along. Re-running Create Job Tasks only adds tasks not created yet.
+
 ## Questions to ask during the demo
 
 * How does Cascade price labor today: per phase, per system, one blended rate? Do clients see
@@ -44,3 +54,8 @@ expensive after go-live, so they are the things to get Cascade's reaction on.
 * What does a typical home have: how many rooms, packages, lines?
 * Which iPoint fields on items and packages actually get used (the export will tell us what exists)?
 * Who builds packages, and how often do they change?
+* What does a Trello card hold today (checklists, photos, due dates, who is assigned)? What are the
+  lists on their boards: phases, statuses, or technicians?
+* Should tasks be per room, or rolled up per phase or floor for the field (one "Pre-wire, 2nd floor"
+  card instead of a card per room)?
+* Do technicians need to see prices or only the items and tasks?

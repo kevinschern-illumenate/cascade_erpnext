@@ -15,7 +15,9 @@
     "phase": "Trim",
     "labor_hours": 0.5,
     "use_item_labor": 1,
-    "alternate_group": "Speaker"
+    "alternate_group": "Speaker",
+    "task": "Install speakers and grilles",
+    "skill": "Technician"
    },
    {
     "component_type": "Item",
@@ -26,7 +28,9 @@
     "phase": "Trim",
     "labor_hours": 0.5,
     "use_item_labor": 1,
-    "alternate_group": "Speaker"
+    "alternate_group": "Speaker",
+    "task": "Install speakers and grilles",
+    "skill": "Technician"
    },
    {
     "component_type": "Item",
@@ -36,7 +40,9 @@
     "qty_rule": "Per Package",
     "phase": "Pre-wire",
     "labor_hours": 0.25,
-    "use_item_labor": 1
+    "use_item_labor": 1,
+    "task": "Set pre-construction brackets",
+    "skill": "Technician"
    },
    {
     "component_type": "Item",
@@ -47,7 +53,10 @@
     "phase": "Pre-wire",
     "labor_hours": 0.5,
     "use_item_labor": 1,
-    "notes": "50 ft per speaker. Bought in 500 ft spools."
+    "notes": "50 ft per speaker. Bought in 500 ft spools.",
+    "task": "Pull speaker wire",
+    "skill": "Technician",
+    "task_notes": "Label both ends with the room and speaker (L/R). Leave 3 ft service loop at the rack."
    },
    {
     "component_type": "Item",
@@ -57,7 +66,9 @@
     "qty_rule": "Per Package",
     "phase": "Install",
     "labor_hours": 0.1,
-    "use_item_labor": 1
+    "use_item_labor": 1,
+    "task": "Land speaker wire on amplifier",
+    "skill": "Technician"
    }
   ],
   "labor": [
@@ -65,7 +76,9 @@
     "phase": "Programming",
     "hours": 0.25,
     "basis": "Per Zone",
-    "description": "Programming and tuning"
+    "description": "Programming and tuning",
+    "skill": "Programmer",
+    "notes": "Set levels and EQ with the client present if possible."
    }
   ],
   "source_system": "Sample",
@@ -86,7 +99,9 @@
     "qty_rule": "Per Package",
     "phase": "Trim",
     "labor_hours": 0.5,
-    "use_item_labor": 1
+    "use_item_labor": 1,
+    "task": "Install speakers and grilles",
+    "skill": "Technician"
    },
    {
     "component_type": "Item",
@@ -96,7 +111,9 @@
     "qty_rule": "Per Package",
     "phase": "Pre-wire",
     "labor_hours": 0.25,
-    "use_item_labor": 1
+    "use_item_labor": 1,
+    "task": "Set pre-construction brackets",
+    "skill": "Technician"
    },
    {
     "component_type": "Item",
@@ -106,7 +123,10 @@
     "qty_rule": "Per Foot",
     "phase": "Pre-wire",
     "labor_hours": 0.5,
-    "use_item_labor": 1
+    "use_item_labor": 1,
+    "task": "Pull speaker wire",
+    "skill": "Technician",
+    "task_notes": "Label both ends with the room and speaker (L/R). Leave 3 ft service loop at the rack."
    },
    {
     "component_type": "Item",
@@ -116,7 +136,9 @@
     "qty_rule": "Per Package",
     "phase": "Install",
     "labor_hours": 0.1,
-    "use_item_labor": 1
+    "use_item_labor": 1,
+    "task": "Land speaker wire on amplifier",
+    "skill": "Technician"
    }
   ],
   "labor": [
@@ -124,7 +146,9 @@
     "phase": "Programming",
     "hours": 0.25,
     "basis": "Per Zone",
-    "description": "Programming and tuning"
+    "description": "Programming and tuning",
+    "skill": "Programmer",
+    "notes": "Set levels and EQ with the client present if possible."
    }
   ],
   "source_system": "Sample",
@@ -145,7 +169,9 @@
     "qty_rule": "Per Package",
     "phase": "Trim",
     "labor_hours": 0.6,
-    "use_item_labor": 1
+    "use_item_labor": 1,
+    "task": "Install speakers and grilles",
+    "skill": "Technician"
    },
    {
     "component_type": "Item",
@@ -155,7 +181,9 @@
     "qty_rule": "Per Package",
     "phase": "Pre-wire",
     "labor_hours": 0.25,
-    "use_item_labor": 1
+    "use_item_labor": 1,
+    "task": "Set pre-construction brackets",
+    "skill": "Technician"
    },
    {
     "component_type": "Item",
@@ -165,7 +193,10 @@
     "qty_rule": "Per Foot",
     "phase": "Pre-wire",
     "labor_hours": 0.5,
-    "use_item_labor": 1
+    "use_item_labor": 1,
+    "task": "Pull speaker wire",
+    "skill": "Technician",
+    "task_notes": "Label both ends with the room and speaker (L/R). Leave 3 ft service loop at the rack."
    },
    {
     "component_type": "Item",
@@ -175,7 +206,9 @@
     "qty_rule": "Per Package",
     "phase": "Install",
     "labor_hours": 0.1,
-    "use_item_labor": 1
+    "use_item_labor": 1,
+    "task": "Land speaker wire on amplifier",
+    "skill": "Technician"
    }
   ],
   "labor": [
@@ -183,7 +216,9 @@
     "phase": "Programming",
     "hours": 0.5,
     "basis": "Per Zone",
-    "description": "Programming and room correction"
+    "description": "Programming and room correction",
+    "skill": "Programmer",
+    "notes": "Set levels and EQ with the client present if possible."
    }
   ],
   "source_system": "Sample",
@@ -214,7 +249,10 @@
     "qty_rule": "Per Foot",
     "phase": "Pre-wire",
     "labor_hours": 0.5,
-    "use_item_labor": 1
+    "use_item_labor": 1,
+    "task": "Pull Cat6",
+    "skill": "Technician",
+    "task_notes": "Label both ends with the drop ID. Leave 3 ft service loop at the rack."
    },
    {
     "component_type": "Item",
@@ -224,7 +262,9 @@
     "qty_rule": "Per Package",
     "phase": "Trim",
     "labor_hours": 0.1,
-    "use_item_labor": 1
+    "use_item_labor": 1,
+    "task": "Terminate jacks and plates",
+    "skill": "Technician"
    }
   ],
   "labor": [],
@@ -267,7 +307,10 @@
     "phase": "Pre-wire",
     "labor_hours": 0.75,
     "use_item_labor": 1,
-    "notes": "Two Cat6 runs, 100 ft each"
+    "notes": "Two Cat6 runs, 100 ft each",
+    "task": "Pull Cat6",
+    "skill": "Technician",
+    "task_notes": "Label both ends with the drop ID. Leave 3 ft service loop at the rack."
    },
    {
     "component_type": "Item",
@@ -287,7 +330,9 @@
     "qty_rule": "Per Package",
     "phase": "Trim",
     "labor_hours": 0.2,
-    "use_item_labor": 1
+    "use_item_labor": 1,
+    "task": "Terminate jacks and plates",
+    "skill": "Technician"
    },
    {
     "component_type": "Item",
@@ -368,13 +413,16 @@
     "phase": "Commissioning",
     "hours": 2,
     "basis": "Fixed",
-    "description": "Network test and documentation"
+    "description": "Network test and documentation",
+    "skill": "Lead Technician",
+    "notes": "Speed test at the rack and at each access point. Save results and the network map to the job."
    },
    {
     "phase": "Project Management",
     "hours": 1,
     "basis": "Fixed",
-    "description": "Design and coordination"
+    "description": "Design and coordination",
+    "skill": "Project Manager"
    }
   ],
   "source_system": "Sample",
@@ -415,7 +463,10 @@
     "qty_rule": "Per Foot",
     "phase": "Pre-wire",
     "labor_hours": 0.5,
-    "use_item_labor": 1
+    "use_item_labor": 1,
+    "task": "Pull Cat6",
+    "skill": "Technician",
+    "task_notes": "Label both ends with the drop ID. Leave 3 ft service loop at the rack."
    },
    {
     "component_type": "Item",
@@ -425,7 +476,9 @@
     "qty_rule": "Per Package",
     "phase": "Trim",
     "labor_hours": 0.05,
-    "use_item_labor": 1
+    "use_item_labor": 1,
+    "task": "Terminate jacks and plates",
+    "skill": "Technician"
    }
   ],
   "labor": [],
@@ -467,7 +520,9 @@
     "qty_rule": "Per Package",
     "phase": "Trim",
     "labor_hours": 0.05,
-    "use_item_labor": 1
+    "use_item_labor": 1,
+    "task": "Install wall plate",
+    "skill": "Technician"
    }
   ],
   "labor": [
@@ -475,7 +530,8 @@
     "phase": "Programming",
     "hours": 0.5,
     "basis": "Per Zone",
-    "description": "Scene programming"
+    "description": "Scene programming",
+    "skill": "Programmer"
    }
   ],
   "source_system": "Sample",
@@ -526,7 +582,10 @@
     "qty_rule": "Per Foot",
     "phase": "Electrical",
     "labor_hours": 0.6,
-    "use_item_labor": 1
+    "use_item_labor": 1,
+    "task": "Rough in and trim out receptacle",
+    "skill": "Licensed Electrician",
+    "task_notes": "Rough inspection must pass before trim. Photo of the open box at rough-in."
    }
   ],
   "labor": [],
@@ -576,7 +635,8 @@
     "phase": "Programming",
     "hours": 2,
     "basis": "Fixed",
-    "description": "Surround calibration"
+    "description": "Surround calibration",
+    "skill": "Programmer"
    }
   ],
   "source_system": "Sample",

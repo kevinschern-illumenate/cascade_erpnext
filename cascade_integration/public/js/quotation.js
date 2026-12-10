@@ -13,12 +13,19 @@ frappe.ui.form.on("Quotation", {
 		}
 		if (!frm.is_new()) {
 			frm.add_custom_button(__("Totals by Room / System / Phase"), () => cascade_show_totals(frm), __("Cascade"));
+			if ((frm.doc.ci_tasks || []).length) {
+				frm.add_custom_button(__("Job Task Hours"), () => cascade_task_hours(frm), __("Cascade"));
+			}
 		}
 		if (frm.doc.ci_site) {
 			frm.add_custom_button(__("Job Locations"), () => frappe.set_route("Tree", "CI Location"), __("Cascade"));
 		}
 	},
 });
+
+function cascade_task_hours(frm) {
+	window.cascade_show_task_hours(frm);
+}
 
 function cascade_location_query(frm) {
 	if (!frm.doc.ci_site) return {};
@@ -93,7 +100,11 @@ function cascade_add_package(frm) {
 				.then((r) => {
 					d.hide();
 					frappe.show_alert({
-						message: __("Added {0} lines ({1} h labor)", [r.message.lines, r.message.labor_hours]),
+						message: __("Added {0} lines and {1} tasks ({2} h labor)", [
+							r.message.lines,
+							r.message.tasks,
+							r.message.labor_hours,
+						]),
 						indicator: "green",
 					});
 					frm.reload_doc();
@@ -227,5 +238,48 @@ window.cascade_lines_table =
 		<th>${__("Phase")}</th><th class="text-right">${__("Qty")}</th><th class="text-right">${__("Rate")}</th>
 		<th class="text-right">${__("Sell")}</th><th class="text-right">${__("Cost")}</th><th></th></tr></thead>
 		<tbody>${rows}</tbody><tfoot><tr><th colspan="5">${__("Total (alternatives excluded)")} · ${data.labor_hours} h ${__("labor")}</th>
-		<th class="text-right">${fmt(data.sell)}</th><th class="text-right">${fmt(data.cost)}</th><th>${data.margin_pct}%</th></tr></tfoot></table>`;
+		<th class="text-right">${fmt(data.sell)}</th><th class="text-right">${fmt(data.cost)}</th><th>${data.margin_pct}%</th></tr></tfoot></table>${cascade_tasks_table(data.tasks)}`;
 	};
+
+window.cascade_tasks_table =
+	window.cascade_tasks_table ||
+	function (tasks) {
+		if (!tasks || !tasks.length) return "";
+		const rows = tasks
+			.map(
+				(t) => `<tr><td>${frappe.utils.escape_html(t.task)}${
+					t.notes ? `<div class="small text-muted">${frappe.utils.escape_html(t.notes)}</div>` : ""
+				}</td><td>${frappe.utils.escape_html(t.phase || "")}</td><td>${frappe.utils.escape_html(t.skill || "")}</td>
+				<td class="text-right">${t.hours} h</td></tr>`
+			)
+			.join("");
+		return `<h5 class="mt-3">${__("Job tasks")}</h5><table class="table table-sm table-bordered">
+		<thead><tr><th>${__("Task")}</th><th>${__("Phase")}</th><th>${__("Skill")}</th><th class="text-right">${__("Est. hours")}</th></tr></thead>
+		<tbody>${rows}</tbody></table>`;
+	};
+
+// Shared with the Sales Order form.
+window.cascade_show_task_hours =
+	window.cascade_show_task_hours ||
+	function (frm) {
+	frappe
+		.call("cascade_integration.api.job.task_summary", { doctype: frm.doctype, name: frm.doc.name })
+		.then((r) => {
+			const data = r.message;
+			const table = (title, rows) => `<h5 class="mt-3">${title}</h5>
+			<table class="table table-sm table-bordered"><tbody>${rows
+				.map(
+					(g) =>
+						`<tr><td>${frappe.utils.escape_html(g.key)}</td><td class="text-right" style="width:30%">${g.hours} h</td></tr>`
+				)
+				.join("")}</tbody></table>`;
+			const d = new frappe.ui.Dialog({
+				title: __("{0} tasks, {1} estimated hours", [data.tasks, data.hours]),
+				fields: [{ fieldname: "html", fieldtype: "HTML" }],
+			});
+			d.fields_dict.html.$wrapper.html(
+				table(__("By Phase"), data.phase) + table(__("By Skill"), data.skill) + table(__("By Room"), data.room)
+			);
+			d.show();
+		});
+};

@@ -16,6 +16,9 @@
   "phase",
   "labor_hours",
   "use_item_labor",
+  "task",
+  "skill",
+  "task_notes",
   "optional",
   "alternate_group",
   "notes"
@@ -99,9 +102,27 @@
   },
   {
    "default": "1",
+   "description": "When this row has no labor hours, the item's default tasks are used.",
    "fieldname": "use_item_labor",
    "fieldtype": "Check",
-   "label": "Use Item Labor if Blank"
+   "label": "Use Item Tasks if Blank"
+  },
+  {
+   "description": "Task name for this row's labor hours. Leave blank to use the item name.",
+   "fieldname": "task",
+   "fieldtype": "Data",
+   "label": "Task"
+  },
+  {
+   "fieldname": "skill",
+   "fieldtype": "Select",
+   "label": "Skill",
+   "options": "\nTechnician\nLead Technician\nProgrammer\nLicensed Electrician\nProject Manager"
+  },
+  {
+   "fieldname": "task_notes",
+   "fieldtype": "Small Text",
+   "label": "Task Checklist / Notes"
   },
   {
    "columns": 1,

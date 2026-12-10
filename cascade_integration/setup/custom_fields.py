@@ -216,13 +216,91 @@ def _parent_fields(after: str, totals_after: str | None) -> list[dict]:
 	return fields
 
 
+def _task_tab(after: str) -> list[dict]:
+	return [
+		{"fieldname": "ci_tasks_tab", "fieldtype": "Tab Break", "label": "Job Tasks", "insert_after": after},
+		{
+			"fieldname": "ci_tasks",
+			"fieldtype": "Table",
+			"label": "Job Tasks",
+			"options": "CI Job Task",
+			"insert_after": "ci_tasks_tab",
+			"allow_on_submit": 1,
+			"description": "Every task the job needs, with estimated hours, from the packages and items on it. "
+			"Edit or add tasks here; they become the project's tasks when the order is won.",
+		},
+	]
+
+
+TASK_FIELDS = [
+	{
+		"fieldname": "ci_location",
+		"fieldtype": "Link",
+		"label": "Location",
+		"options": "CI Location",
+		"insert_after": "project",
+		"in_standard_filter": 1,
+	},
+	{
+		"fieldname": "ci_phase",
+		"fieldtype": "Link",
+		"label": "Phase",
+		"options": "CI Phase",
+		"insert_after": "ci_location",
+		"in_standard_filter": 1,
+		"in_list_view": 1,
+	},
+	{
+		"fieldname": "ci_skill",
+		"fieldtype": "Select",
+		"label": "Skill",
+		"options": "\nTechnician\nLead Technician\nProgrammer\nLicensed Electrician\nProject Manager",
+		"insert_after": "ci_phase",
+		"in_standard_filter": 1,
+	},
+	{
+		"fieldname": "ci_package",
+		"fieldtype": "Link",
+		"label": "Package",
+		"options": "CI Package",
+		"insert_after": "parent_task",
+		"read_only": 1,
+	},
+	{
+		"fieldname": "ci_item",
+		"fieldtype": "Link",
+		"label": "Item",
+		"options": "Item",
+		"insert_after": "ci_package",
+		"read_only": 1,
+	},
+	{
+		"fieldname": "ci_quantity",
+		"fieldtype": "Float",
+		"label": "Quantity",
+		"insert_after": "ci_item",
+		"read_only": 1,
+	},
+]
+
+
 def get_custom_fields() -> dict[str, list[dict]]:
 	return {
 		"Item": ITEM_FIELDS,
 		"Quotation Item": _line_fields("item_name"),
 		"Sales Order Item": _line_fields("item_name"),
-		"Quotation": _parent_fields("customer_name", "total"),
-		"Sales Order": _parent_fields("customer_name", None),
+		"Quotation": _parent_fields("customer_name", "total") + _task_tab("supplier_quotation"),
+		"Sales Order": _parent_fields("customer_name", None) + _task_tab("proforma_html"),
+		"Task": TASK_FIELDS,
+		"Project": [
+			{
+				"fieldname": "ci_site",
+				"fieldtype": "Link",
+				"label": "Job Site",
+				"options": "CI Location",
+				"insert_after": "sales_order",
+			},
+		],
 	}
 
 

@@ -100,15 +100,15 @@
    "options": "CI Package Component"
   },
   {
-   "description": "Labor not tied to a component, such as programming per zone or project management.",
+   "description": "Tasks not tied to one component, such as programming per zone or project management. Component rows with labor hours become tasks too. Use Preview Expansion to see the whole task list.",
    "fieldname": "section_labor",
    "fieldtype": "Section Break",
-   "label": "Additional Labor"
+   "label": "Tasks"
   },
   {
    "fieldname": "labor",
    "fieldtype": "Table",
-   "label": "Labor",
+   "label": "Tasks",
    "options": "CI Package Labor"
   },
   {

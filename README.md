@@ -16,6 +16,7 @@ part) so Cascade can react to it. Data is placeholder until the iPoint export is
 | Job locations | **CI Location** tree per job: Site, Building, Floor, Room, Area, Rack. Names are the readable path (`Henderson Residence (Demo) / Main Floor / Kitchen`). "Add Rooms" on a site or floor adds many at once. |
 | Package engine | **CI Package**: system, Good / Better / Best tier, proposal text and image, components (item or nested package, quantity rule, phase, labor hours, optional, alternate group) and extra labor rows. The form shows sell, cost, margin and labor hours for one unit, and "Preview Expansion" shows the lines for any units, zones and cable length. |
 | Quoting | On a Quotation, set the **Job Site**, then **Cascade > Add Package** picks a room and a package, previews the lines, and writes real quote lines: materials, then one labor line per phase, all sharing a package instance ID. **Copy Room** copies a room's lines to other rooms. **Remove Package** removes one added package. **Totals by Room / System / Phase** shows sell, cost, margin and labor hours. Every line has location, system, phase, package, unit cost and margin; the quote has total cost, margin and labor hours. |
+| Job tasks | Items carry **default tasks** (task, phase, hours per unit, skill, checklist notes) and packages carry **tasks** (component labor rows and package task rows). Adding a package fills the quote's **Job Tasks** tab with every task for that room, with estimated hours. The task hours are the labor hours, so the labor lines and the task list always agree. The Sales Order brings over the tasks of the packages the client kept, and **Cascade > Create Job Tasks** on the submitted order makes a Project, one Task per row (room, phase, skill, item or package, hours, checklist) and a Trello-style **Job Task Board** (Open, Working, Pending Review, Completed, groupable by phase, room or skill). |
 | Proposal print | **Cascade Proposal by Room** print format: each room with its equipment grouped by system, its labor, its alternatives, and a room subtotal. |
 | Demo data | 40 placeholder items (33 products, 7 labor items), 10 packages (including the plan's worked ceiling speaker example, Good / Better / Best tiers, an alternate group, an optional component and a nested Media Room package) and a demo house with a 13-package quote. |
 
@@ -66,7 +67,9 @@ and unit tested without a site (`python -m unittest discover -s tests/unit`).
    ```
 
    It prints the name of the demo quotation. Running it again keeps the existing records and
-   makes another quote.
+   makes another quote. To also have a won job with its project and task board, run
+   `bench --site <site> execute cascade_integration.demo.load.win_quote` (it makes a new quote,
+   submits it, makes and submits the Sales Order, and creates the job tasks).
 5. Open the quotation: **Cascade > Totals by Room / System / Phase**, **Add Package**, **Copy Room**,
    then **Print > Cascade Proposal by Room**.
 
@@ -81,7 +84,9 @@ and unit tested without a site (`python -m unittest discover -s tests/unit`).
 5. **Quotation** for the demo house: lines by room and system, Totals by Room / System / Phase,
    margin, Add Package (Good vs Better vs Best in the Primary Bedroom), Copy Room (Kitchen to
    Office), Remove Package.
-6. **Print** the Cascade Proposal by Room, then **Make Sales Order** to show the fields carry over.
+6. **Job Tasks** tab on the quote and **Cascade > Job Task Hours** (hours by phase, skill, room).
+7. **Print** the Cascade Proposal by Room, then **Make Sales Order** to show the fields and tasks
+   carry over. Submit it and use **Cascade > Create Job Tasks** to open the job's task board.
 
 ## Replacing the placeholder data with iPoint data
 
@@ -89,9 +94,11 @@ The sample files in `cascade_integration/demo/sample_data/` are shaped like the 
 catalog needs, so the iPoint extract can be mapped onto them:
 
 * `items.json`: item code, name, item group, brand (manufacturer), model, system, unit, stock item,
-  sell rate, cost rate, default labor hours by phase, rack units, watts, BTU/h, PoE watts, weight.
+  sell rate, cost rate, default tasks (task, phase, hours per unit, skill, notes), rack units, watts,
+  BTU/h, PoE watts, weight.
 * `packages.json`: package name, system, tier, proposal text, components (item or package, qty,
-  quantity rule, phase, labor hours, optional, alternate group, notes) and labor rows.
+  quantity rule, phase, labor hours, task, skill, task notes, optional, alternate group, notes) and
+  task rows (task, phase, hours, basis, skill, notes).
 
 Imported records should set `ci_source_system` (for example `iPoint`) and `ci_source_id` on Items,
 and `source_system` / `source_id` on CI Package, so re-imports can match them. Demo records use
@@ -102,8 +109,8 @@ and `source_system` / `source_id` on CI Package, so re-imports can match them. D
 Quote builder Desk page (tree on the left, lines in the middle), margin approval workflow, Good /
 Better / Best whole-package swaps and tickable add-ons on the proposal, branded web proposal with
 e-signature and deposit, distributor price feeds, wire spool rounding at purchase, amplifier
-sizing from channels, labor cost from Activity Cost per employee, project and task generation,
-dispatch, technician app, change orders, progress billing, job cost and WIP, service and the plan
+sizing from channels, labor cost from Activity Cost per employee, task dependencies and phase
+project templates, dispatch, technician app, change orders, progress billing, job cost and WIP, service and the plan
 designer.
 
 ## Development

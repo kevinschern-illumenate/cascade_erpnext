@@ -60,6 +60,39 @@ class TestQuoteFlow(IntegrationTestCase):
 		self.assertFalse([r for r in doc.items if r.ci_package_instance == result["instance"]])
 		self.assertEqual(len(doc.items), before + copied)
 
+	def test_job_tasks_follow_the_quote_into_a_project(self):
+		from erpnext.selling.doctype.quotation.quotation import make_sales_order
+
+		from cascade_integration.api.job import create_job_tasks
+
+		quote = frappe.get_doc("Quotation", self.quotation)
+		labor = sum(r.qty for r in quote.items if r.ci_line_type == "Labor" and not r.is_alternative)
+		self.assertTrue(quote.ci_tasks)
+		self.assertAlmostEqual(sum(t.hours for t in quote.ci_tasks), labor, 1)
+
+		quote.submit()
+		so = make_sales_order(quote.name)
+		so.delivery_date = frappe.utils.add_days(frappe.utils.nowdate(), 60)
+		for row in so.items:
+			row.delivery_date = so.delivery_date
+		so.insert()
+		self.assertEqual(len(so.ci_tasks), len(quote.ci_tasks))
+		self.assertEqual(so.ci_site, quote.ci_site)
+		so.submit()
+
+		result = create_job_tasks(so.name)
+		self.assertEqual(result["created"], len(so.ci_tasks))
+		tasks = frappe.get_all(
+			"Task",
+			filters={"project": result["project"]},
+			fields=["expected_time", "ci_phase", "ci_location"],
+		)
+		self.assertEqual(len(tasks), len(so.ci_tasks))
+		self.assertAlmostEqual(sum(t.expected_time for t in tasks), labor, 1)
+		self.assertTrue(all(t.ci_phase and t.ci_location for t in tasks))
+		self.assertTrue(frappe.db.exists("Kanban Board", result["board"]))
+		self.assertEqual(create_job_tasks(so.name)["created"], 0)  # running again adds nothing
+
 	def test_nested_package_cycle_is_refused(self):
 		pkg = frappe.get_doc("CI Package", "TV Location")
 		pkg.append("components", {"component_type": "Package", "package": "Media Room", "qty": 1})

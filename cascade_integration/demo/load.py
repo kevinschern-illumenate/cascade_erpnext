@@ -112,7 +112,7 @@ def _items():
 					"ci_weight_lbs": row.get("weight_lbs"),
 					"ci_source_system": SOURCE,
 					"ci_source_id": code,
-					"ci_default_labor": [{"phase": p, "hours": h} for p, h in row["default_labor"].items()],
+					"ci_default_labor": row["default_labor"],
 				}
 			)
 			doc.insert(ignore_permissions=True)
@@ -203,3 +203,31 @@ def _demo_job(company):
 		)
 	quote.insert(ignore_permissions=True)
 	return quote.name
+
+
+def win_quote(quotation: str | None = None):
+	"""Demo shortcut: submit the demo quote, make and submit its Sales Order, create the job tasks.
+
+	bench --site <site> execute cascade_integration.demo.load.win_quote
+	"""
+	from erpnext.selling.doctype.quotation.quotation import make_sales_order
+	from frappe.utils import add_days
+
+	from cascade_integration.api.job import create_job_tasks
+
+	quotation = quotation or run()
+	quote = frappe.get_doc("Quotation", quotation)
+	if quote.docstatus == 0:
+		quote.submit()
+	so = make_sales_order(quote.name)
+	so.delivery_date = add_days(nowdate(), 60)
+	for row in so.items:
+		row.delivery_date = so.delivery_date
+	so.insert()
+	so.submit()
+	result = create_job_tasks(so.name)
+	frappe.db.commit()
+	print(
+		f"Sales Order {so.name}, Project {result['project']}, {result['created']} tasks, board '{result['board']}'"
+	)
+	return result

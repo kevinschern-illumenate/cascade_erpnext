@@ -19,7 +19,7 @@ add_to_apps_screen = [
 ]
 
 # Desk scripts
-doctype_js = {"Quotation": "public/js/quotation.js"}
+doctype_js = {"Quotation": "public/js/quotation.js", "Sales Order": "public/js/sales_order.js"}
 
 # Install and migrate
 after_install = "cascade_integration.install.after_install"
@@ -29,6 +29,9 @@ after_migrate = "cascade_integration.install.after_migrate"
 doc_events = {
 	"Quotation": {
 		"validate": "cascade_integration.api.quotation.validate",
+	},
+	"Sales Order": {
+		"before_insert": "cascade_integration.api.job.copy_tasks_from_quotation",
 	},
 }
 

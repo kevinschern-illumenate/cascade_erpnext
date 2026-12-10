@@ -6,11 +6,23 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+  "task",
   "phase",
-  "hours"
+  "hours",
+  "skill",
+  "notes"
  ],
  "fields": [
   {
+   "columns": 3,
+   "description": "Leave blank to use the item name.",
+   "fieldname": "task",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Task"
+  },
+  {
+   "columns": 2,
    "fieldname": "phase",
    "fieldtype": "Link",
    "in_list_view": 1,
@@ -19,11 +31,26 @@
    "reqd": 1
   },
   {
+   "columns": 1,
    "fieldname": "hours",
    "fieldtype": "Float",
    "in_list_view": 1,
    "label": "Hours per Unit",
    "precision": "3"
+  },
+  {
+   "columns": 2,
+   "fieldname": "skill",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Skill",
+   "options": "\nTechnician\nLead Technician\nProgrammer\nLicensed Electrician\nProject Manager"
+  },
+  {
+   "description": "Steps, photos required, tools or anything the technician needs. Copied onto the job task.",
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Checklist / Notes"
   }
  ],
  "index_web_pages_for_search": 0,

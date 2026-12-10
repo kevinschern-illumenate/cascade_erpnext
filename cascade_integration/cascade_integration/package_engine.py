@@ -22,6 +22,10 @@ Component quantity rules:
     Per Foot      qty is feet per package unit (qty x units), unless a measured
                   ``run_length_ft`` is given, which then replaces it
 
+Every labor hour belongs to a task (``Expansion.tasks``): a title, phase, estimated hours,
+skill and checklist notes. The labor hours by phase are the sum of the tasks, so the quote's
+labor lines and the job's task list always agree.
+
 Labor on a component row is hours per package unit, in the row's phase, and scales the
 same way as the row (units, once, or zones). When a row has no hours and "use item labor"
 is on, the item's default hours per phase are multiplied by the component quantity.
@@ -66,16 +70,46 @@ class MaterialLine:
 
 
 @dataclass
+class TaskLine:
+	"""One job task: what has to be done, in which phase, and the estimated hours."""
+
+	title: str
+	phase: str | None
+	hours: float
+	skill: str | None = None
+	notes: str | None = None
+	source_package: str | None = None
+	item_code: str | None = None
+	quantity: float | None = None  # how many items or package units the task covers
+
+
+@dataclass
 class Expansion:
 	package: str
 	units: float
 	zones: int
 	materials: list[MaterialLine] = field(default_factory=list)
 	labor_hours: dict[str, float] = field(default_factory=dict)  # phase -> hours
+	tasks: list[TaskLine] = field(default_factory=list)
 
 	@property
 	def total_labor_hours(self) -> float:
 		return round(sum(self.labor_hours.values()), 3)
+
+	def add_task(self, task: TaskLine) -> None:
+		"""Record a task; its hours count toward the labor of its phase."""
+		if not task.phase or not task.hours:
+			return
+		task.hours = round(task.hours, 4)
+		for existing in self.tasks:
+			same = (existing.title, existing.phase, existing.source_package, existing.item_code)
+			if same == (task.title, task.phase, task.source_package, task.item_code):
+				existing.hours = round(existing.hours + task.hours, 4)
+				existing.quantity = (existing.quantity or 0) + (task.quantity or 0)
+				break
+		else:
+			self.tasks.append(task)
+		self.add_labor(task.phase, task.hours)
 
 	def add_labor(self, phase: str | None, hours: float) -> None:
 		if not phase or not hours:
@@ -121,7 +155,8 @@ def expand_package(
 
 	``package`` and each value of ``packages`` (nested packages, by name) are dicts:
 	``{"name", "system", "components": [...], "labor": [...]}``. ``items`` maps an item
-	code to ``{"whole_number": bool, "system": str, "labor": {phase: hours}}``.
+	code to ``{"whole_number": bool, "system": str, "item_name": str, "labor": [task, ...]}``
+	where each task is ``{"task", "phase", "hours" (per unit), "skill", "notes"}``.
 	``include_optional`` adds optional components as normal (priced) lines.
 	"""
 	units = float(units or 0)
@@ -188,12 +223,35 @@ def _expand_into(
 		)
 		if row_alt:
 			continue  # alternatives carry no labor until they are chosen
+		item_name = info.get("item_name") or item_code
 		hours = float(row.get("labor_hours") or 0)
 		if hours:
-			result.add_labor(phase, hours * _multiplier(rule, units, zones))
+			result.add_task(
+				TaskLine(
+					title=row.get("task") or item_name,
+					phase=phase,
+					hours=hours * _multiplier(rule, units, zones),
+					skill=row.get("skill"),
+					notes=row.get("task_notes"),
+					source_package=name,
+					item_code=item_code,
+					quantity=qty,
+				)
+			)
 		elif row.get("use_item_labor", 1):
-			for item_phase, item_hours in (info.get("labor") or {}).items():
-				result.add_labor(item_phase, float(item_hours or 0) * qty)
+			for task in _item_tasks(info):
+				result.add_task(
+					TaskLine(
+						title=task.get("task") or item_name,
+						phase=task.get("phase"),
+						hours=float(task.get("hours") or 0) * qty,
+						skill=task.get("skill"),
+						notes=task.get("notes"),
+						source_package=name,
+						item_code=item_code,
+						quantity=qty,
+					)
+				)
 
 	if alternative:
 		return
@@ -201,7 +259,26 @@ def _expand_into(
 		basis = row.get("basis") or "Per Package"
 		if basis not in LABOR_BASES:
 			raise PackageError(f"Unknown labor basis {basis!r}")
-		result.add_labor(row.get("phase"), float(row.get("hours") or 0) * _multiplier(basis, units, zones))
+		mult = _multiplier(basis, units, zones)
+		result.add_task(
+			TaskLine(
+				title=row.get("description") or row.get("task") or f"{row.get('phase')}: {name}",
+				phase=row.get("phase"),
+				hours=float(row.get("hours") or 0) * mult,
+				skill=row.get("skill"),
+				notes=row.get("notes"),
+				source_package=name,
+				quantity=mult,
+			)
+		)
+
+
+def _item_tasks(info: dict) -> list[dict]:
+	"""An item's default tasks: a list of task dicts, or the older ``{phase: hours}`` form."""
+	labor = info.get("labor") or []
+	if isinstance(labor, dict):
+		return [{"phase": phase, "hours": hours} for phase, hours in labor.items()]
+	return labor
 
 
 def _merge(lines: list[MaterialLine]) -> list[MaterialLine]:

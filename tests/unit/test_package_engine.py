@@ -130,6 +130,90 @@ class OptionsAndAlternates(unittest.TestCase):
 		self.assertEqual(r.labor_hours["Install"], 1.1)
 
 
+class Tasks(unittest.TestCase):
+	def test_every_labor_hour_is_a_task(self):
+		r = engine.expand_package(speaker_pair(), {}, ITEMS, units=3, zones=2)
+		by_phase = {}
+		for t in r.tasks:
+			by_phase[t.phase] = round(by_phase.get(t.phase, 0) + t.hours, 4)
+		self.assertEqual(by_phase, r.labor_hours)
+
+	def test_task_titles_skills_and_notes(self):
+		pkg = speaker_pair()
+		pkg["components"][2].update(
+			{"task": "Pull speaker wire", "skill": "Technician", "task_notes": "Label both ends"}
+		)
+		pkg["labor"][0].update({"description": "Program and tune", "skill": "Programmer"})
+		items = dict(ITEMS, SPK={**ITEMS["SPK"], "item_name": "In-ceiling speaker pair"})
+		r = engine.expand_package(pkg, {}, items, units=2)
+		tasks = {t.title: t for t in r.tasks}
+		self.assertEqual(tasks["Pull speaker wire"].notes, "Label both ends")
+		self.assertEqual(tasks["Pull speaker wire"].hours, 1.0)
+		self.assertEqual(tasks["Program and tune"].skill, "Programmer")
+		self.assertIn("In-ceiling speaker pair", tasks)  # untitled row falls back to the item name
+		self.assertEqual(tasks["In-ceiling speaker pair"].quantity, 2)
+
+	def test_item_default_tasks_list(self):
+		items = dict(
+			ITEMS,
+			AVR={
+				"whole_number": True,
+				"item_name": "AV receiver",
+				"labor": [
+					{"task": "Rack receiver", "phase": "Install", "hours": 1.0, "skill": "Technician"},
+					{
+						"task": "Calibrate",
+						"phase": "Programming",
+						"hours": 1.5,
+						"skill": "Programmer",
+						"notes": "Save report",
+					},
+				],
+			},
+		)
+		pkg = {"name": "P", "components": [{"item": "AVR", "qty": 2, "qty_rule": "Fixed"}]}
+		r = engine.expand_package(pkg, {}, items)
+		self.assertEqual(
+			[(t.title, t.hours, t.skill) for t in r.tasks],
+			[("Rack receiver", 2.0, "Technician"), ("Calibrate", 3.0, "Programmer")],
+		)
+		self.assertEqual(r.tasks[1].notes, "Save report")
+
+	def test_same_task_in_nested_packages_merges(self):
+		media = {
+			"name": "Media Room",
+			"components": [
+				{
+					"component_type": "Package",
+					"package": "Ceiling Speaker Pair",
+					"qty": 2,
+					"qty_rule": "Fixed",
+				}
+			],
+		}
+		r = engine.expand_package(media, {"Ceiling Speaker Pair": speaker_pair()}, ITEMS)
+		trim = [t for t in r.tasks if t.phase == "Trim"]
+		self.assertEqual(len(trim), 1)
+		self.assertEqual(trim[0].hours, 1.0)
+
+	def test_alternatives_have_no_tasks(self):
+		pkg = speaker_pair()
+		pkg["components"][0]["alternate_group"] = "Speaker"
+		pkg["components"].insert(
+			1,
+			{
+				"item": "SPK8",
+				"qty": 1,
+				"phase": "Trim",
+				"labor_hours": 0.7,
+				"alternate_group": "Speaker",
+				"task": "Alt",
+			},
+		)
+		r = engine.expand_package(pkg, {}, ITEMS)
+		self.assertNotIn("Alt", [t.title for t in r.tasks])
+
+
 class Nesting(unittest.TestCase):
 	def test_nested_package_scales_by_row_and_merges_lines(self):
 		media = {
