@@ -1,0 +1,469 @@
+[
+ {
+  "key": "alvarez",
+  "stage": "quote",
+  "customer": "Alvarez Residence (Demo)",
+  "customer_type": "Individual",
+  "site": "Alvarez Residence (Demo)",
+  "story": "New construction lead. The quote is a draft with every package placed by room, ready to walk through Add Package, Good / Better / Best, Copy Room and the proposal print.",
+  "address": {
+   "address_line1": "2200 Sample Ridge Rd (demo)",
+   "city": "Sammamish",
+   "state": "WA",
+   "pincode": "98074",
+   "country": "United States"
+  },
+  "contact": {
+   "first_name": "Maria",
+   "last_name": "Alvarez (Demo)",
+   "phone": "555-0140"
+  },
+  "tree": {
+   "Main Floor": {
+    "Kitchen": {},
+    "Living Room": {},
+    "Dining Room": {}
+   },
+   "Upper Floor": {
+    "Primary Suite": {},
+    "Kids Room": {}
+   },
+   "Garage": {
+    "Equipment Closet": {}
+   },
+   "Exterior": {
+    "Pool Deck": {},
+    "Front Door": {}
+   }
+  },
+  "adds": [
+   {
+    "room": "Equipment Closet",
+    "package": "Network Head-end"
+   },
+   {
+    "room": "Equipment Closet",
+    "package": "Control System Head-end"
+   },
+   {
+    "room": "Equipment Closet",
+    "package": "Security Head-end"
+   },
+   {
+    "room": "Kitchen",
+    "package": "Ceiling Speaker Pair"
+   },
+   {
+    "room": "Kitchen",
+    "package": "Keypad Lighting Scene",
+    "zones": 2
+   },
+   {
+    "room": "Living Room",
+    "package": "Ceiling Speaker Pair",
+    "units": 2
+   },
+   {
+    "room": "Living Room",
+    "package": "TV Location"
+   },
+   {
+    "room": "Living Room",
+    "package": "Motorized Shade",
+    "units": 4
+   },
+   {
+    "room": "Living Room",
+    "package": "Wireless Access Point"
+   },
+   {
+    "room": "Dining Room",
+    "package": "Ceiling Speaker Pair, Good"
+   },
+   {
+    "room": "Primary Suite",
+    "package": "Ceiling Speaker Pair, Best"
+   },
+   {
+    "room": "Primary Suite",
+    "package": "Motorized Shade",
+    "units": 2
+   },
+   {
+    "room": "Primary Suite",
+    "package": "Wireless Access Point"
+   },
+   {
+    "room": "Kids Room",
+    "package": "TV Location"
+   },
+   {
+    "room": "Pool Deck",
+    "package": "Outdoor Speaker Pair",
+    "units": 2,
+    "run_length_ft": 180
+   },
+   {
+    "room": "Front Door",
+    "package": "Video Doorbell"
+   },
+   {
+    "room": "Front Door",
+    "package": "Security Door Contact",
+    "units": 3
+   },
+   {
+    "room": "Living Room",
+    "package": "Motion Detector"
+   }
+  ]
+ },
+ {
+  "key": "kim",
+  "stage": "won",
+  "customer": "Kim Residence (Demo)",
+  "customer_type": "Individual",
+  "site": "Kim Residence (Demo)",
+  "start_days_ago": 2,
+  "story": "Signed two days ago. The order is in and the job tasks and board are made, nothing started. A change order for primary bedroom shades is waiting on the client: approve it live.",
+  "address": {
+   "address_line1": "48 Sample Court (demo)",
+   "city": "Kirkland",
+   "state": "WA",
+   "pincode": "98033",
+   "country": "United States"
+  },
+  "contact": {
+   "first_name": "Daniel",
+   "last_name": "Kim (Demo)",
+   "phone": "555-0177"
+  },
+  "tree": {
+   "Main Floor": {
+    "Kitchen": {},
+    "Family Room": {},
+    "Office": {}
+   },
+   "Upper Floor": {
+    "Primary Bedroom": {},
+    "Bonus Room": {}
+   },
+   "Lower Level": {
+    "Rack Closet": {}
+   },
+   "Exterior": {
+    "Driveway": {},
+    "Front Porch": {}
+   }
+  },
+  "adds": [
+   {
+    "room": "Rack Closet",
+    "package": "Network Head-end"
+   },
+   {
+    "room": "Family Room",
+    "package": "Wireless Access Point"
+   },
+   {
+    "room": "Bonus Room",
+    "package": "Wireless Access Point"
+   },
+   {
+    "room": "Kitchen",
+    "package": "Ceiling Speaker Pair"
+   },
+   {
+    "room": "Family Room",
+    "package": "Ceiling Speaker Pair",
+    "units": 2
+   },
+   {
+    "room": "Family Room",
+    "package": "TV Location"
+   },
+   {
+    "room": "Bonus Room",
+    "package": "TV Location"
+   },
+   {
+    "room": "Kitchen",
+    "package": "Keypad Lighting Scene"
+   },
+   {
+    "room": "Driveway",
+    "package": "Surveillance Camera",
+    "units": 2
+   },
+   {
+    "room": "Front Porch",
+    "package": "Video Doorbell"
+   }
+  ],
+  "pending_change": {
+   "title": "Add motorized shades in the primary bedroom",
+   "reason": "Client Request",
+   "room": "Primary Bedroom",
+   "package": "Motorized Shade",
+   "units": 3,
+   "description": "Client asked for blackout shades on the three bedroom windows."
+  }
+ },
+ {
+  "key": "lakeview",
+  "stage": "billing",
+  "customer": "Lakeview Dental (Demo)",
+  "customer_type": "Company",
+  "site": "Lakeview Dental (Demo)",
+  "start_days_ago": 75,
+  "retainage_pct": 10,
+  "story": "Commercial tenant improvement for a general contractor. Two pay applications are submitted, the first is paid, two change orders are approved, and most rough-in is done. Make pay application 3 live with Fill from Job Progress.",
+  "address": {
+   "address_line1": "900 Sample Lake Blvd, Suite 200 (demo)",
+   "city": "Redmond",
+   "state": "WA",
+   "pincode": "98052",
+   "country": "United States"
+  },
+  "contact": {
+   "first_name": "Priya",
+   "last_name": "Shah (Demo GC)",
+   "phone": "555-0190"
+  },
+  "tree": {
+   "Suite 200": {
+    "Reception": {},
+    "Waiting Room": {},
+    "Conference Room": {},
+    "Exam Room 1": {},
+    "Exam Room 2": {},
+    "Exam Room 3": {},
+    "Exam Room 4": {},
+    "Break Room": {},
+    "IT Closet": {}
+   }
+  },
+  "adds": [
+   {
+    "room": "IT Closet",
+    "package": "Network Head-end"
+   },
+   {
+    "room": "IT Closet",
+    "package": "Commercial Audio Head-end"
+   },
+   {
+    "room": "Reception",
+    "package": "Wireless Access Point"
+   },
+   {
+    "room": "Exam Room 2",
+    "package": "Wireless Access Point"
+   },
+   {
+    "room": "Break Room",
+    "package": "Wireless Access Point"
+   },
+   {
+    "room": "Waiting Room",
+    "package": "Overhead Paging Zone",
+    "zones": 1
+   },
+   {
+    "room": "Exam Room 1",
+    "package": "Overhead Paging Zone",
+    "zones": 1
+   },
+   {
+    "room": "Exam Room 3",
+    "package": "Overhead Paging Zone",
+    "zones": 1
+   },
+   {
+    "room": "Waiting Room",
+    "package": "TV Location"
+   },
+   {
+    "room": "Conference Room",
+    "package": "Conference Room AV"
+   },
+   {
+    "room": "Reception",
+    "package": "Surveillance Camera",
+    "units": 2
+   },
+   {
+    "room": "Break Room",
+    "package": "Surveillance Camera"
+   }
+  ],
+  "progress": {
+   "Pre-wire": 1.0,
+   "Trim": 0.8,
+   "Install": 0.5
+  },
+  "delivered": 0.7,
+  "changes": [
+   {
+    "title": "Relocate IT closet drops after wall move",
+    "reason": "Site Condition",
+    "days_ago": 50,
+    "description": "The GC moved the IT closet wall 4 ft; 12 drops re-pulled to the new rack location.",
+    "items": [
+     {
+      "item_code": "DEMO-CAT6",
+      "qty": 600,
+      "line_type": "Material",
+      "system": "Network",
+      "phase": "Pre-wire",
+      "room": "IT Closet"
+     },
+     {
+      "item_code": "LAB-PREWIRE",
+      "qty": 6,
+      "line_type": "Labor",
+      "system": "Network",
+      "phase": "Pre-wire",
+      "room": "IT Closet"
+     }
+    ],
+    "tasks": [
+     {
+      "task": "Re-pull 12 drops to the relocated rack",
+      "phase": "Pre-wire",
+      "hours": 6,
+      "skill": "Technician",
+      "room": "IT Closet"
+     }
+    ]
+   },
+   {
+    "title": "Add paging to exam room 4",
+    "reason": "Client Request",
+    "days_ago": 30,
+    "room": "Exam Room 4",
+    "package": "Overhead Paging Zone",
+    "zones": 1
+   }
+  ],
+  "applications": [
+   {
+    "days_ago": 45,
+    "scale": 0.35,
+    "paid": true
+   },
+   {
+    "days_ago": 15,
+    "scale": 0.75,
+    "paid": false
+   }
+  ]
+ },
+ {
+  "key": "nguyen",
+  "stage": "complete",
+  "customer": "Nguyen Residence (Demo)",
+  "customer_type": "Individual",
+  "site": "Nguyen Residence (Demo)",
+  "start_days_ago": 120,
+  "retainage_pct": 5,
+  "story": "Finished job, start to finish: quote, order, one change order, all tasks done with time logged, everything delivered, three pay applications with the last one releasing retainage, and every invoice paid. Use it to show Job Financials at closeout.",
+  "address": {
+   "address_line1": "315 Sample Shore Dr (demo)",
+   "city": "Mercer Island",
+   "state": "WA",
+   "pincode": "98040",
+   "country": "United States"
+  },
+  "contact": {
+   "first_name": "Linh",
+   "last_name": "Nguyen (Demo)",
+   "phone": "555-0122"
+  },
+  "tree": {
+   "Main Floor": {
+    "Living Room": {},
+    "Kitchen": {},
+    "Rack Closet": {}
+   },
+   "Upper Floor": {
+    "Primary Bedroom": {},
+    "Office": {}
+   },
+   "Exterior": {
+    "Patio": {},
+    "Front Door": {}
+   }
+  },
+  "adds": [
+   {
+    "room": "Rack Closet",
+    "package": "Network Head-end"
+   },
+   {
+    "room": "Rack Closet",
+    "package": "Control System Head-end"
+   },
+   {
+    "room": "Living Room",
+    "package": "TV Location"
+   },
+   {
+    "room": "Living Room",
+    "package": "Ceiling Speaker Pair"
+   },
+   {
+    "room": "Kitchen",
+    "package": "Ceiling Speaker Pair"
+   },
+   {
+    "room": "Living Room",
+    "package": "Wireless Access Point"
+   },
+   {
+    "room": "Patio",
+    "package": "Outdoor Speaker Pair"
+   },
+   {
+    "room": "Primary Bedroom",
+    "package": "Motorized Shade",
+    "units": 2
+   },
+   {
+    "room": "Front Door",
+    "package": "Video Doorbell"
+   }
+  ],
+  "progress": {
+   "*": 1.0
+  },
+  "delivered": 1.0,
+  "changes": [
+   {
+    "title": "Add a motorized shade in the office",
+    "reason": "Client Request",
+    "days_ago": 80,
+    "room": "Office",
+    "package": "Motorized Shade"
+   }
+  ],
+  "applications": [
+   {
+    "days_ago": 90,
+    "scale": 0.4,
+    "paid": true
+   },
+   {
+    "days_ago": 50,
+    "scale": 0.85,
+    "paid": true
+   },
+   {
+    "days_ago": 10,
+    "scale": 1.0,
+    "release": true,
+    "paid": true
+   }
+  ]
+ }
+]

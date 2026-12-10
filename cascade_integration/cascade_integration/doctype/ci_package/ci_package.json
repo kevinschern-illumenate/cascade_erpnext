@@ -1,0 +1,234 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:package_name",
+ "creation": "2026-12-10 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "package_name",
+  "system",
+  "tier",
+  "tier_group",
+  "column_break_1",
+  "image",
+  "disabled",
+  "section_description",
+  "proposal_description",
+  "section_components",
+  "components",
+  "section_labor",
+  "labor",
+  "section_summary",
+  "total_labor_hours",
+  "material_sell",
+  "labor_sell",
+  "column_break_2",
+  "estimated_sell",
+  "estimated_cost",
+  "margin_pct",
+  "section_source",
+  "source_system",
+  "column_break_3",
+  "source_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "package_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Package Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "system",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "System",
+   "options": "CI System"
+  },
+  {
+   "fieldname": "tier",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Tier",
+   "options": "\nGood\nBetter\nBest"
+  },
+  {
+   "description": "Packages that are Good / Better / Best versions of each other share a tier group.",
+   "fieldname": "tier_group",
+   "fieldtype": "Data",
+   "label": "Tier Group"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "label": "Image"
+  },
+  {
+   "default": "0",
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled"
+  },
+  {
+   "fieldname": "section_description",
+   "fieldtype": "Section Break",
+   "label": "Proposal"
+  },
+  {
+   "fieldname": "proposal_description",
+   "fieldtype": "Text Editor",
+   "label": "Proposal Description"
+  },
+  {
+   "fieldname": "section_components",
+   "fieldtype": "Section Break",
+   "label": "Components"
+  },
+  {
+   "fieldname": "components",
+   "fieldtype": "Table",
+   "label": "Components",
+   "options": "CI Package Component"
+  },
+  {
+   "description": "Tasks not tied to one component, such as programming per zone or project management. Component rows with labor hours become tasks too. Use Preview Expansion to see the whole task list.",
+   "fieldname": "section_labor",
+   "fieldtype": "Section Break",
+   "label": "Tasks"
+  },
+  {
+   "fieldname": "labor",
+   "fieldtype": "Table",
+   "label": "Tasks",
+   "options": "CI Package Labor"
+  },
+  {
+   "fieldname": "section_summary",
+   "fieldtype": "Section Break",
+   "label": "Summary (one unit, one zone)"
+  },
+  {
+   "fieldname": "total_labor_hours",
+   "fieldtype": "Float",
+   "label": "Labor Hours",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "material_sell",
+   "fieldtype": "Currency",
+   "label": "Material Sell",
+   "read_only": 1
+  },
+  {
+   "fieldname": "labor_sell",
+   "fieldtype": "Currency",
+   "label": "Labor Sell",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "estimated_sell",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Sell",
+   "read_only": 1
+  },
+  {
+   "fieldname": "estimated_cost",
+   "fieldtype": "Currency",
+   "label": "Total Cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "margin_pct",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Margin %",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_source",
+   "fieldtype": "Section Break",
+   "label": "Source"
+  },
+  {
+   "description": "Where the package came from, e.g. iPoint or D-Tools.",
+   "fieldname": "source_system",
+   "fieldtype": "Data",
+   "label": "Source System"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "source_id",
+   "fieldtype": "Data",
+   "label": "Source ID",
+   "search_index": 1
+  }
+ ],
+ "image_field": "image",
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-10 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cascade Integration",
+ "name": "CI Package",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "system,tier",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

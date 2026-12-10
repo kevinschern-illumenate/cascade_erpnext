@@ -1,0 +1,161 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-10 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "component_type",
+  "item",
+  "package",
+  "item_name",
+  "qty",
+  "qty_rule",
+  "column_break_1",
+  "phase",
+  "labor_hours",
+  "use_item_labor",
+  "task",
+  "skill",
+  "task_notes",
+  "optional",
+  "alternate_group",
+  "notes"
+ ],
+ "fields": [
+  {
+   "columns": 1,
+   "default": "Item",
+   "fieldname": "component_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Type",
+   "options": "Item\nPackage"
+  },
+  {
+   "columns": 2,
+   "depends_on": "eval:doc.component_type!='Package'",
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item",
+   "mandatory_depends_on": "eval:doc.component_type!='Package'",
+   "options": "Item"
+  },
+  {
+   "columns": 2,
+   "depends_on": "eval:doc.component_type=='Package'",
+   "fieldname": "package",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Package",
+   "mandatory_depends_on": "eval:doc.component_type=='Package'",
+   "options": "CI Package"
+  },
+  {
+   "fetch_from": "item.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "default": "1",
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "default": "Per Package",
+   "description": "Per Package: qty x units. Fixed: qty once per add. Per Zone: qty x zones. Per Foot: qty is feet per unit, replaced by a measured run length when one is entered.",
+   "fieldname": "qty_rule",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Qty Rule",
+   "options": "Per Package\nFixed\nPer Zone\nPer Foot"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "phase",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Phase",
+   "options": "CI Phase"
+  },
+  {
+   "columns": 1,
+   "description": "Hours per package unit in this phase. Leave 0 to use the item's default labor.",
+   "fieldname": "labor_hours",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Labor Hours per Unit",
+   "precision": "3"
+  },
+  {
+   "default": "1",
+   "description": "When this row has no labor hours, the item's default tasks are used.",
+   "fieldname": "use_item_labor",
+   "fieldtype": "Check",
+   "label": "Use Item Tasks if Blank"
+  },
+  {
+   "description": "Task name for this row's labor hours. Leave blank to use the item name.",
+   "fieldname": "task",
+   "fieldtype": "Data",
+   "label": "Task"
+  },
+  {
+   "fieldname": "skill",
+   "fieldtype": "Select",
+   "label": "Skill",
+   "options": "\nTechnician\nLead Technician\nProgrammer\nLicensed Electrician\nProject Manager"
+  },
+  {
+   "fieldname": "task_notes",
+   "fieldtype": "Small Text",
+   "label": "Task Checklist / Notes"
+  },
+  {
+   "columns": 1,
+   "default": "0",
+   "description": "Left out unless Include Optional is ticked when the package is added.",
+   "fieldname": "optional",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Optional"
+  },
+  {
+   "description": "Rows with the same group are alternatives. The first is the default.",
+   "fieldname": "alternate_group",
+   "fieldtype": "Data",
+   "label": "Alternate Group"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Data",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-10 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cascade Integration",
+ "name": "CI Package Component",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

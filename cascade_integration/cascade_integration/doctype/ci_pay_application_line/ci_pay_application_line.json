@@ -1,0 +1,155 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-10 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "line_no",
+  "description",
+  "scheduled_value",
+  "from_previous",
+  "percent_complete",
+  "this_period",
+  "materials_stored",
+  "column_break_1",
+  "total_completed",
+  "balance_to_finish",
+  "retainage",
+  "previous_stored",
+  "billed_this_period",
+  "change_order",
+  "line_key"
+ ],
+ "fields": [
+  {
+   "fieldname": "line_no",
+   "fieldtype": "Int",
+   "label": "Item No.",
+   "read_only": 1
+  },
+  {
+   "columns": 3,
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Description of Work",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "scheduled_value",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Scheduled Value",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "from_previous",
+   "fieldtype": "Currency",
+   "label": "From Previous Application",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "description": "Total completed and stored to date. Type a % to set This Period, or type This Period.",
+   "fieldname": "percent_complete",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "% Complete"
+  },
+  {
+   "columns": 1,
+   "fieldname": "this_period",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Work This Period",
+   "options": "currency"
+  },
+  {
+   "columns": 1,
+   "description": "Materials on hand for this line but not installed (not in previous or this period).",
+   "fieldname": "materials_stored",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Materials Presently Stored",
+   "options": "currency"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "total_completed",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Completed and Stored",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "balance_to_finish",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Balance to Finish",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "retainage",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Retainage",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "previous_stored",
+   "fieldtype": "Currency",
+   "label": "Stored at Previous Application",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "description": "Work this period plus the change in stored materials.",
+   "fieldname": "billed_this_period",
+   "fieldtype": "Currency",
+   "label": "Billed This Period",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "change_order",
+   "fieldtype": "Link",
+   "label": "Change Order",
+   "options": "CI Change Order",
+   "read_only": 1
+  },
+  {
+   "fieldname": "line_key",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Line Key",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-10 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cascade Integration",
+ "name": "CI Pay Application Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
