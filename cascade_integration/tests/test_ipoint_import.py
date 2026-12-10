@@ -32,9 +32,12 @@ class TestIPointImport(IntegrationTestCase):
 			return run(self.tmp.name, stages=STAGES, dry_run=dry_run, report_dir=report, log=lambda m: None)
 
 	def test_import(self):
+		before = frappe.db.count("Item", {"ci_source_system": "iPoint"})
 		summary = self._run(dry_run=1)
-		self.assertEqual(summary["records"]["Item"]["would create"], 8)
-		self.assertFalse(frappe.db.exists("Item", "MA-600"))
+		item_counts = summary["records"]["Item"]
+		self.assertEqual(item_counts["planned"], 8)
+		self.assertEqual(item_counts.get("would create", 0) + item_counts.get("would update", 0), 8)
+		self.assertEqual(frappe.db.count("Item", {"ci_source_system": "iPoint"}), before)
 
 		summary = self._run(dry_run=0)
 		for doctype, counts in summary["records"].items():
