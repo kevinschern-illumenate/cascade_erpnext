@@ -498,19 +498,19 @@ def start(run: str):
 		"cascade_integration.ipoint.load.run_job",
 		queue="long",
 		timeout=4 * 3600,
-		run=run,
+		run_name=run,
 		enqueue_after_commit=True,
 	)
 	return "Queued"
 
 
-def run_job(run: str):
-	doc = frappe.get_doc("CI Import Run", run)
+def run_job(run_name: str):
+	doc = frappe.get_doc("CI Import Run", run_name)
 	lines: list[str] = []
 
 	def log(msg):
 		lines.append(str(msg))
-		frappe.db.set_value("CI Import Run", run, "log", "\n".join(lines[-400:]), update_modified=False)
+		frappe.db.set_value("CI Import Run", run_name, "log", "\n".join(lines[-400:]), update_modified=False)
 		frappe.db.commit()
 
 	doc.db_set({"status": "Running", "started": now_datetime()}, commit=True)
@@ -524,9 +524,9 @@ def run_job(run: str):
 			file_doc = frappe.get_doc(
 				{
 					"doctype": "File",
-					"file_name": f"{run}-report.zip",
+					"file_name": f"{run_name}-report.zip",
 					"attached_to_doctype": "CI Import Run",
-					"attached_to_name": run,
+					"attached_to_name": run_name,
 					"is_private": 1,
 					"content": f.read(),
 				}

@@ -73,3 +73,24 @@ class TestIPointImport(IntegrationTestCase):
 		self.assertEqual(summary["records"]["Item"]["updated"], 8)
 		self.assertEqual(frappe.db.count("CI Legacy Invoice", {"ci_source_system": "iPoint"}), 3)
 		self.assertEqual(frappe.db.count("CI Package", {"source_system": "iPoint"}), 2)
+
+	def test_import_run_form(self):
+		"""The CI Import Run background job: attached zip in, report attached, status Completed."""
+		from cascade_integration.ipoint.load import run_job
+		from cascade_integration.ipoint.prepare import prepare
+
+		with tempfile.TemporaryDirectory() as tmp:
+			upload = f"{tmp}/ipoint_test.zip"
+			prepare(self.tmp.name, upload, ["catalog"])
+			with open(upload, "rb") as f:
+				file_doc = frappe.get_doc(
+					{"doctype": "File", "file_name": "ipoint_test.zip", "is_private": 1, "content": f.read()}
+				).insert(ignore_permissions=True)
+		doc = frappe.get_doc(
+			{"doctype": "CI Import Run", "source_file": file_doc.file_url, "dry_run": 1, "import_catalog": 1}
+		).insert(ignore_permissions=True)
+		run_job(doc.name)
+		doc.reload()
+		self.assertEqual(doc.status, "Completed", doc.log)
+		self.assertTrue(doc.report_file)
+		self.assertIn("dry run", doc.summary)
